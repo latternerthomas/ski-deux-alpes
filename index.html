@@ -38,7 +38,7 @@ nav.top a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;fo
 nav.top a:hover{background:var(--bg2);color:var(--ink)}
 </style>
 <nav class="top"><div class="in"><b>2 Alpes · 2027</b>
-<a href="#trajet">Trajet</a><a href="#transport">Bus ou train ?</a><a href="#station">Station 3D</a><a href="#logement">Logement</a><a href="#budget">Budget</a><a href="#forfait">Forfait &amp; skis</a><a href="#semaine">Semaine</a><a href="#valise">Valise</a><a href="#infos">Infos</a></div></nav>
+<a href="#trajet">Trajet</a><a href="#transport">Bus ou train ?</a><a href="#station">Station 3D</a><a href="#logement">Logement</a><a href="#budget">Budget</a><a href="#forfait">Forfait &amp; skis</a><a href="#semaine">Semaine</a><a href="#infos">Infos</a></div></nav>
 
 <style>
 .hero{position:relative;color:#fff;background:#173540;overflow:hidden;min-height:min(88vh,760px);display:flex;align-items:flex-end}
@@ -249,18 +249,10 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .it label{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);cursor:pointer}
 .it input{width:24px;height:24px;accent-color:var(--red)}
-.syncbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 20px}.sst{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--line)}.sst.ok{background:#1f9d55;color:#fff}.syncbox summary{cursor:pointer;font-weight:600;min-height:40px;padding-top:10px}.syncbox ol{padding-left:20px}.syncbox li{margin:6px 0}.srow{display:flex;gap:8px;flex-wrap:wrap}.srow input{flex:1 1 280px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
 .prog{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 18px}.prog div{flex:1 1 220px}.prog b{font:900 26px Archivo}
 .meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--red)}
 </style>
-<section class="band" id="valise"><div class="wrap">
-<h2>La valise</h2>
-<p class="lead">Chacun coche sa colonne. Avec la synchronisation activée, les coches de Thomas et d'Eliot apparaissent en direct sur vos deux téléphones.</p>
-<div class="syncbox"><span class="sst" id="sst">…</span><details id="sdet"><summary>Activer le partage entre Thomas et Eliot</summary><ol><li>Va sur <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> avec ton compte Google, clique sur « Ajouter un projet » (nom : ski-2alpes, Google Analytics désactivé).</li><li>Menu Build → Realtime Database → « Créer une base de données », emplacement Belgique (europe-west1), « Démarrer en mode test ».</li><li>Onglet Règles : remplace tout par <code>{"rules":{"ski2027":{".read":true,".write":true}}}</code> puis « Publier ».</li><li>Copie l'adresse affichée en haut (elle finit par firebasedatabase.app) et colle-la ici. Envoie-la-moi aussi : je l'intègre au site et Eliot n'aura rien à régler.</li></ol><div class="srow"><input id="surl" placeholder="https://ski-2alpes-default-rtdb.europe-west1.firebasedatabase.app" aria-label="Adresse Firebase"><button class="btn on" id="sgo">Activer</button></div><p class="small">Toute personne qui connaît cette adresse peut modifier les coches : ne la publie pas ailleurs. Le budget, le logement choisi et le prénom sont aussi partagés.</p></details></div>
-<div class="prog" id="prog"></div>
-<div class="vl" id="vl"></div>
-<p><button class="btn" id="vReset">Tout décocher</button></p>
-</div></section>
+
 
 <style>
 .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -314,23 +306,9 @@ tick();setInterval(tick,30000);
 const p2=$('#iP2');p2.value=store.get('p2','')||'Eliot';
 const setP2=()=>{const n=p2.value.trim();document.querySelectorAll('.p2n').forEach(e=>e.textContent=n||'Eliot');store.set('p2',n);renderV()};
 
-/* synchronisation Thomas / Eliot (Firebase Realtime Database, REST + flux en direct) */
-const SYNC_DEFAULT='';
-const SYNC={url:'',es:null,
- st(t,ok){const e=$('#sst');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}},
- put(k,v){if(!this.url)return;fetch(`${this.url}/ski2027/${k}.json`,{method:'PUT',body:JSON.stringify(v)}).catch(()=>this.st('Hors ligne : la modification sera perdue si tu rafraîchis'))},
- apply(path,data){const parts=path.split('/').filter(Boolean);
-  if(!parts.length){const d=data||{};ck=d.ck||{};if(d.log!=null&&LOG[d.log])sel=d.log;if(d.opt)applyOpt(d.opt);if(typeof d.p2==='string'&&d.p2)p2.value=d.p2}
-  else if(parts[0]==='ck'){if(parts.length===1)ck=data||{};else ck[parts[1]]=!!data}
-  else if(parts[0]==='log'&&data!=null&&LOG[data])sel=data;else if(parts[0]==='opt'&&data)applyOpt(data);else if(parts[0]==='p2'&&typeof data==='string')p2.value=data;
-  store.set('ck',ck);store.set('log',sel);renderL();calc();setP2()},
- start(){let u='';try{u=localStorage.getItem('ski2a_sync')||''}catch(e){}u=(u||SYNC_DEFAULT).trim().replace(/\/+$/,'');
-  if($('#surl'))$('#surl').value=u;
-  if(!/^https:\/\/[a-z0-9.-]+\.(firebasedatabase\.app|firebaseio\.com)$/i.test(u)){this.st('Non partagé : chaque téléphone garde ses coches');return}
-  this.url=u;this.st('Connexion…');try{if(this.es)this.es.close();const es=new EventSource(`${u}/ski2027.json`);this.es=es;
-   const on=ev=>{try{const d=JSON.parse(ev.data);if(d)this.apply(d.path,d.data);this.st('Partagé en direct avec Eliot',true)}catch(e){}};
-   es.addEventListener('put',on);es.addEventListener('patch',ev=>{try{const d=JSON.parse(ev.data);Object.keys(d.data||{}).forEach(k=>this.apply((d.path+'/'+k).replace('//','/'),d.data[k]))}catch(e){}});
-   es.onerror=()=>this.st('Partage indisponible (hors ligne ou adresse incorrecte)')}catch(e){this.st('Partage indisponible ici')}}};
+
+
+const SYNC={put(){},start(){}};
 function applyOpt(o){if(o.tr&&TR.some(t=>t.id===o.tr))$('#iTr').value=o.tr;if(o.g!=null)$('#iGam').value=o.g;if(o.s!=null)$('#iSoi').value=o.s;if(o.b!=null)$('#iSb').value=o.b}
 /* trajet */
 const C=[['Blois',1.33,47.59,'Départ vers 5–6 h, plein fait la veille'],['Vierzon',2.07,47.22,'On rejoint l’autoroute vers le sud'],['Clermont-Ferrand',3.08,45.78,'Péage 25,50 €, puis A89 vers Lyon, pause café'],['Lyon',4.84,45.76,'Péages 16,30 € + 2,60 €, gros trafic le samedi'],['Grenoble',5.72,45.19,'Péage de Voreppe 13,70 €, sortie Vizille'],['Le Bourg-d’Oisans',6.03,45.06,'Courses dans la vallée, moins cher qu’en station'],['Les Deux Alpes',6.12,45.01,'Montée en lacets, chaînes prêtes, arrivée 1 650 m']];
@@ -394,17 +372,16 @@ $('#days').innerHTML=D.map(d=>`<div class="day${d[4]?' party':''}"><div class="d
 /* valise */
 const V=['Veste et pantalon de ski','Sous-vêtements thermiques, polaire','Gants + paire de rechange','Bonnet, tour de cou','Masque et lunettes de soleil','Crème solaire, stick lèvres','Chaussettes de ski','Petit sac à dos, gourde','Draps et serviettes (Pluton : non fournis)','Chaussures de neige','Tenue pour sortir','Carte d’identité, carte Vitale, CB','Permis et papiers de la voiture','Chaînes ou pneus hiver vérifiés','Son casque','Chargeur, batterie externe','Petite pharmacie','Enceinte, cartes, jeux'];
 let ck=store.get('ck',{});
-function renderV(){
+function renderV(){if(!$('#vl'))return;
  const n2=(p2.value.trim()||'Eliot');
  $('#vl').innerHTML=V.map((v,i)=>`<div class="it"><span>${esc(v)}</span><label><input type="checkbox" data-k="a${i}"${ck['a'+i]?' checked':''}>Thomas</label><label><input type="checkbox" data-k="b${i}"${ck['b'+i]?' checked':''}>${esc(n2)}</label></div>`).join('');
  const pa=V.filter((_,i)=>ck['a'+i]).length,pb=V.filter((_,i)=>ck['b'+i]).length;
  $('#prog').innerHTML=[['Thomas',pa],[n2,pb]].map(p=>`<div><b>${Math.round(p[1]/V.length*100)} %</b> ${esc(p[0])} est prêt<div class="meter"><i style="width:${p[1]/V.length*100}%"></i></div></div>`).join('');
 }
-$('#vl').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;store.set('ck',ck);SYNC.put('ck/'+k,e.target.checked);renderV()});
-$('#vReset').addEventListener('click',()=>{ck={};store.set('ck',ck);SYNC.put('ck',{});renderV()});
+$('#vl')&&$('#vl').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;store.set('ck',ck);SYNC.put('ck/'+k,e.target.checked);renderV()});
+$('#vReset')&&$('#vReset').addEventListener('click',()=>{ck={};store.set('ck',ck);SYNC.put('ck',{});renderV()});
 p2.addEventListener('input',()=>{setP2();SYNC.put('p2',p2.value.trim())});setP2();
 SYNC.start();
-$('#sgo').addEventListener('click',()=>{const u=$('#surl').value.trim();try{localStorage.setItem('ski2a_sync',u)}catch(e){}SYNC.start();if(SYNC.url){SYNC.put('ck',ck);SYNC.put('log',sel);SYNC.put('opt',store.get('opt',{}));SYNC.put('p2',p2.value.trim())}});
 
 /* station 3D */
 const view=$('#view');let started=false;
