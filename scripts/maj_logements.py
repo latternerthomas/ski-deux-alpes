@@ -3,7 +3,7 @@
 (booking.les2alpes.com) pour 2 adultes du 27/02 au 06/03/2027, et écrit logements.json.
 Seuls sont gardés les logements à 900 € maximum et à 300 m maximum des pistes.
 Bibliothèque standard uniquement. Si la lecture échoue, le fichier existant n'est pas touché."""
-import html, http.cookiejar, json, re, sys, time, urllib.request
+import html, http.cookiejar, json, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 BASE = "https://booking.les2alpes.com/booking"
@@ -65,14 +65,17 @@ def main():
                      ("Accept-Language", "fr-FR,fr;q=0.9")]
     tous, url, page, complet = {}, SEARCH, 1, False
     while url and page <= 60:
-        h = op.open(url, timeout=60).read().decode("utf-8", "replace")
+        try:
+            h = op.open(url, timeout=60).read().decode("utf-8", "replace")
+        except Exception as e:
+            print(f"page {page} illisible : {e}", file=sys.stderr); break
         neufs = [x for x in lire(h) if x["id"] not in tous]
         if not neufs: break
         for x in neufs: tous[x["id"]] = x
         print(f"page {page} : {len(neufs)} logements")
         page += 1
         m = re.search(r'<div id="lasuite">\s*<a href="([^"]+)"', h)
-        url = html.unescape(m.group(1)) if m else None
+        url = urllib.parse.urljoin(BASE, html.unescape(m.group(1))) if m else None
         complet = url is None
         time.sleep(2)
     if len(tous) < 5:
