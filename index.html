@@ -450,7 +450,7 @@ $('#iLog').addEventListener('change',e=>pickL(+e.target.value));
 /* mise à jour automatique : logements.json est réécrit chaque matin par GitHub Actions */
 fetch('logements.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!Array.isArray(d.liste))return;const live=new Map(d.liste.map(x=>[slug(x.url),x]));let nNew=0,nGone=0;
- LOG.forEach(l=>{const x=live.get(l.s);if(x){l.ok=1;if(x.prix&&Math.abs(x.prix-l.prix)>.5){l.old=l.cout;l.prix=x.prix;l.cout=coutOf(l)}live.delete(l.s)}else{l.ok=0;nGone++}});
+ LOG.forEach(l=>{const x=live.get(l.s);if(x){l.ok=1;if(x.prix&&Math.abs(x.prix-l.prix)>.5){l.old=l.cout;l.prix=x.prix;l.cout=coutOf(l)}live.delete(l.s)}else if(d.complet){l.ok=0;nGone++}});
  live.forEach((x,s2)=>{const l={nom:frN(x.nom||'Logement'),quartier:'',surface:x.surface,distance:accFR(x.acces),prix:x.prix,menage:null,linge:'Non',parking:'',caution:0,url:x.url,lat:x.lat,lon:x.lon,s:s2,ok:1,neuf:1};l.cout=coutOf(l);if(l.cout<=900){LOG.push(l);nNew++}});
  LOG.sort((a,b)=>(b.ok-a.ok)||(a.cout-b.cout));syncSel();renderL();calc();updHome();
  const dt=new Date(d.maj.replace('Z',':00Z'));const el=$('#lmaj');el.classList.add('live');

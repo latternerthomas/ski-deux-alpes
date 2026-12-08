@@ -63,20 +63,23 @@ def main():
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
     op.addheaders = [("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"),
                      ("Accept-Language", "fr-FR,fr;q=0.9")]
-    tous, url, page = {}, SEARCH, 1
+    tous, url, page, complet = {}, SEARCH, 1, False
     while url and page <= 60:
         h = op.open(url, timeout=60).read().decode("utf-8", "replace")
         neufs = [x for x in lire(h) if x["id"] not in tous]
         if not neufs: break
         for x in neufs: tous[x["id"]] = x
+        print(f"page {page} : {len(neufs)} logements")
         page += 1
-        url = f"{BASE}?page={page}" if re.search(r'rel="next"|page=%d\b' % page, h) else None
+        m = re.search(r'<div id="lasuite">\s*<a href="([^"]+)"', h)
+        url = html.unescape(m.group(1)) if m else None
+        complet = url is None
         time.sleep(2)
     if len(tous) < 5:
         print("Lecture impossible ou vide, fichier inchangé", file=sys.stderr); sys.exit(1)
     garde = [x for x in tous.values() if x["prix"] and x["prix"] <= PRIX_MAX and x["dmax"] is not None and x["dmax"] <= DIST_MAX]
     garde.sort(key=lambda x: x["prix"])
-    data = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "vus": len(tous), "pages": page - 1, "liste": garde}
+    data = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "vus": len(tous), "pages": page - 1, "complet": complet, "liste": garde}
     try:
         ancien = json.load(open(OUT, encoding="utf-8"))
         if ancien.get("liste") == garde and ancien.get("vus") == len(tous):
