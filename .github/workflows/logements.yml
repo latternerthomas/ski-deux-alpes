@@ -1,0 +1,27 @@
+name: Mise à jour des logements
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # tous les jours vers 6 h 23 (heure de Paris en hiver)
+  workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever les logements sur booking.les2alpes.com
+        run: python3 scripts/maj_logements.py logements.json
+      - name: Enregistrer s'il y a du changement
+        run: |
+          if git diff --quiet -- logements.json && git ls-files --error-unmatch logements.json >/dev/null 2>&1; then
+            echo "Rien de nouveau"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logements.json
+          git commit -m "Logements mis à jour automatiquement"
+          git push

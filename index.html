@@ -31,14 +31,21 @@ button,select,input{font:inherit;font-size:16px}
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.top .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav.top b{font-family:Archivo;font-weight:900;margin-right:10px;white-space:nowrap}
-nav.top a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute)}
-nav.top a:hover{background:var(--bg2);color:var(--ink)}
+nav.top b{font-family:Archivo;font-weight:900;margin-right:auto;white-space:nowrap}
+nav.top a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;padding:9px 13px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute)}
+nav.top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.top a:hover{background:var(--bg2);color:var(--ink)}nav.top a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){
+ nav.top{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ nav.top .in{padding:4px 4px;gap:0;justify-content:space-between}nav.top b{display:none}
+ nav.top a{flex:1 1 0;flex-direction:column;gap:2px;padding:7px 2px 6px;border-radius:12px;font-size:11px;min-height:52px;justify-content:center}
+ nav.top svg{width:22px;height:22px}nav.top a.on{background:transparent;color:var(--red)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}html{scroll-padding-top:8px}
+}
 </style>
-<nav class="top"><div class="in"><b>2 Alpes · 2027</b>
-<a href="#trajet">Trajet</a><a href="#transport">Bus ou train ?</a><a href="#station">Station 3D</a><a href="#logement">Logement</a><a href="#budget">Budget</a><a href="#forfait">Forfait &amp; skis</a><a href="#avant">À faire</a><a href="#jourj">Jour J</a><a href="#semaine">Semaine</a><a href="#infos">Infos</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="in"><b>2 Alpes · 2027</b><a href="#avant" data-n="avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>À faire</span></a><a href="#logement" data-n="logement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Logement</span></a><a href="#budget" data-n="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 14h9"/></svg><span>Budget</span></a><a href="#trajet" data-n="trajet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16M4 16h16v3h-2.5M6.5 19H4v-3"/><circle cx="7.5" cy="16.5" r=".5"/><circle cx="16.5" cy="16.5" r=".5"/></svg><span>Trajet</span></a><a href="#jourj" data-n="jourj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Jour J</span></a><a href="#station" data-n="station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><span>Sur place</span></a></div></nav>
 
 <style>
 .hero{position:relative;color:#fff;background:#173540;overflow:hidden;min-height:min(88vh,760px);display:flex;align-items:flex-end}
@@ -78,26 +85,17 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 <g><use href="#tree" x="80" y="560"/><use href="#tree" x="110" y="572"/><use href="#tree" x="1040" y="540"/><use href="#tree" x="1080" y="548"/><use href="#tree" x="1120" y="536"/><use href="#tree" x="980" y="552"/><use href="#chalet" x="700" y="570"/><use href="#chalet" x="760" y="560"/><use href="#chalet" x="820" y="566"/><use href="#tree" x="660" y="572"/></g>
 <g fill="#fff" opacity=".85" id="flakes"></g>
 </svg>
-<div class="txt">
+<img class="hph" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Les2Alpes.jpg/1920px-Les2Alpes.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Les2Alpes.jpg/960px-Les2Alpes.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Les2Alpes.jpg/1920px-Les2Alpes.jpg 1600w" sizes="100vw" alt="Les Deux Alpes sous la neige" fetchpriority="high" decoding="async" style="object-position:center 60%" onerror="this.remove()"><div class="hshade"></div><div class="txt">
 <p style="margin:0 0 8px;font-weight:600">Samedi 27 février → samedi 6 mars 2027 · Thomas &amp; <span class="p2n">Eliot</span></p>
 <h1>Les Deux Alpes</h1>
-<p>7 nuits, 6 jours de ski de 1 300 à 3 600 m, une voiture depuis Blois. Tout le voyage sur une page.</p>
+<p>7 nuits, 6 jours de ski entre 1 300 et 3 600 m. Tout le voyage sur une page, à garder dans la poche.</p>
 <div class="cd" id="cd" aria-live="polite"><div><b id="cdd">–</b><span>jours</span></div><div><b id="cdh">–</b><span>heures</span></div><div><b id="cdm">–</b><span>minutes</span></div></div>
 </div>
-</header>
-
-<style>
+<a class="cr" href="https://commons.wikimedia.org/wiki/File:Les2Alpes.jpg" target="_blank" rel="noopener">Photo Data 2 Alpes / Luka Leroy, CC BY-SA 4.0</a></header><style>
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .facts div{background:var(--bg2);padding:22px max(2vw,14px)}.facts b{display:block;font:900 clamp(26px,3.4vw,38px)/1.05 Archivo}.facts span{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="facts" aria-label="Chiffres clés">
-<div><b>3 600 m</b><span>sommet du glacier, départ à 1 300 m</span></div>
-<div><b>220 km</b><span>de pistes de ski alpin, 48 remontées</span></div>
-<div><b class="nw" id="fPP">≈ 1 185 €</b><span>par personne, tout compris (budget ci-dessous)</span></div>
-<div><b>2 jours</b><span>offerts à l'Alpe d'Huez avec un forfait 6 jours</span></div>
-</section>
-
 <style>
 .route{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .map{background:var(--slate);border-radius:20px;aspect-ratio:4/3.1;position:relative;overflow:hidden}
@@ -107,17 +105,6 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .pill{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;margin:0 6px 8px 0}
 @media(max-width:800px){.route{grid-template-columns:1fr}}
 </style>
-<section class="band" id="trajet"><div class="wrap">
-<h2>Le trajet : de la Loire aux glaciers</h2>
-<p class="lead">Depuis Blois par l'autoroute : 611 km et 6 h 10 sans bouchons selon Mappy, plus les pauses. Sans autoroute, 0 € de péage mais jusqu'à 8 h 40. Départ conseillé vers 5–6 h le samedi, le jour le plus chargé sur les routes des stations.</p>
-<div class="route">
-<div class="map"><svg id="rmap" viewBox="0 0 600 460" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Carte du trajet Blois – Les Deux Alpes"></svg></div>
-<div>
-<ol class="stops" id="stops"></ol>
-<span class="pill">Péages 58,10 € l'aller (Mappy)</span><span class="pill">Carburant ≈ 66 € l'aller (Mappy)</span><span class="pill">Parking 40 €/semaine</span><span class="pill">Pneus hiver ou chaînes obligatoires</span>
-<p><a href="https://fr.mappy.com/itineraire/41000-blois/38860-les-deux-alpes" target="_blank" rel="noopener"><b>Voir l'itinéraire et les péages sur Mappy →</b></a></p>
-</div></div></div></section>
-
 <style>
 .tr{display:grid;gap:12px}
 .opt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 9em;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
@@ -130,13 +117,6 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .opt ul{margin:6px 0 0;padding-left:18px}
 @media(max-width:760px){.opt{grid-template-columns:1fr}.opt .pc{text-align:left}}
 </style>
-<section class="band" id="transport" style="background:var(--bg2)"><div class="wrap">
-<h2>Voiture, train ou bus : du moins cher au plus cher</h2>
-<p class="lead">Prix aller-retour par personne, départ de Blois ou d'Orléans. La voiture par l'autoroute, péages compris, sert de plafond : aucune option plus chère n'est gardée. Voiture : péages et carburant calculés par Mappy. Train et bus : tarifs « à partir de » affichés le 5 décembre 2026, qui bougeront selon la date de réservation.</p>
-<div class="tr" id="tr"></div>
-<p class="small" style="margin-top:14px">Écarté car plus cher que la voiture : train Orléans → Lyon + bus (≈ 277 €), FlixBus Blois → Lyon (dès 74 € l'aller). Si l'un de vous part de Blois pour une option au départ d'Orléans, ajoutez le TER Blois → Orléans (non compté). Le tarif Transaltitude moins de 26 ans suppose qu'Eliot a moins de 26 ans, sinon 42 €.</p>
-</div></section>
-
 <style>
 .st3{background:#0f2229;color:#e7f1f5}.st3 .lead{color:#9fb8c2}
 .view{position:relative;height:clamp(420px,70vh,640px);border-radius:20px;overflow:hidden;background:linear-gradient(#5d97ad,#cfe7ef)}
@@ -153,31 +133,6 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .lifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
 .lifts div{background:#16303a;border-radius:14px;padding:14px 16px}.lifts b{display:block}.lifts span{font-size:14px;color:#9fb8c2}
 </style>
-<section class="band st3" id="station"><div class="wrap">
-<h2>La station en 3D</h2>
-<p class="lead">Le vrai relief de la station, d'après les données d'altitude européennes (EU-DEM, maille de 25 m) : le village sur son plateau à 1 650 m, la vallée du Vénéon, le glacier jusqu'au Dôme de la Lauze. Par-dessus, les vraies données OpenStreetMap : chaque piste avec son nom et sa couleur, les remontées, les routes, les 1 465 bâtiments, les forêts et le glacier. Faites tourner la montagne à la souris ou au doigt, survolez une piste pour voir son nom et l'altitude, ou montez jusqu'au glacier dans la télécabine. Les données OpenStreetMap sont tenues par des bénévoles : l'ouverture et l'état des pistes se vérifient sur le plan officiel le jour même.</p><p class="small" id="pcount" style="color:#9fb8c2"></p>
-<div class="view" id="view"><div class="load" id="vload">Chargement de la montagne…</div><div class="tip" id="tip"></div></div>
-<div class="ctrl2" role="toolbar" aria-label="Vue 3D"><button id="bGen">Vue générale</button><button id="bVil">Village</button><button id="bGla">Glacier</button><button id="bPlan">Plan vu du ciel</button><button id="bRide" class="hot">Monter en télécabine</button><span class="sep"></span><button id="bAuto" aria-pressed="true">Tour auto</button><button id="bLbl" aria-pressed="true">Étiquettes</button><button id="bSnow" aria-pressed="false">Neige</button><button id="bEve" aria-pressed="false">Coucher de soleil</button></div>
-<div class="fpanel">
- <div class="fgrp"><span class="fl">Pistes</span><button class="chip" data-f="v" aria-pressed="true"><i style="background:#1f9d55"></i>Vertes</button><button class="chip" data-f="b" aria-pressed="true"><i style="background:#2563eb"></i>Bleues</button><button class="chip" data-f="r" aria-pressed="true"><i style="background:#dc2626"></i>Rouges</button><button class="chip" data-f="n" aria-pressed="true"><i style="background:#111;outline:1px solid #777"></i>Noires</button><button class="chip" data-f="f" aria-pressed="true"><i style="background:#f59e0b"></i>Hors-piste</button><button class="chip" data-f="p" aria-pressed="true"><i style="background:#8b5cf6"></i>Snowpark</button></div>
- <div class="fgrp"><span class="fl">Remontées</span><button class="chip" data-f="cab" aria-pressed="true">Télécabines</button><button class="chip" data-f="chair" aria-pressed="true">Télésièges</button><button class="chip" data-f="drag" aria-pressed="true">Téléskis</button><span class="fl" style="margin-left:10px">Décor</span><button class="chip" data-f="forest" aria-pressed="true">Forêts</button><button class="chip" data-f="bld" aria-pressed="true">Bâtiments</button></div>
- <div class="fgrp"><span class="fl">Trouver</span><input id="psearch" list="plist" placeholder="Nom d'une piste : Diable, Côte Brune…" aria-label="Chercher une piste"><datalist id="plist"></datalist><button class="chip" id="pclear">Effacer</button><button class="chip hot" id="bHome">Notre logement</button></div>
- <p class="pinfo" id="pinfo" aria-live="polite">Tape le nom d'une piste pour la voir surlignée en jaune et y voler.</p>
-</div>
-<div class="legend"><span><i style="background:#2ca35a"></i>Verte</span><span><i style="background:#2b6fe0"></i>Bleue</span><span><i style="background:#e03a2f"></i>Rouge</span><span><i style="background:#111;outline:1px solid #888"></i>Noire</span><span><i style="background:repeating-linear-gradient(90deg,#f59e0b 0 6px,transparent 6px 10px)"></i>Hors-piste balisé</span><span><i style="background:#8b5cf6"></i>Snowpark</span><span><i style="background:#2f4f44"></i>Forêt</span><span><i style="background:#ffd23f"></i>Télécabine, télésiège</span><span><i style="background:#c8a83a"></i>Téléski</span><span><i style="background:repeating-linear-gradient(90deg,#ffd23f 0 5px,transparent 5px 9px)"></i>Funiculaire souterrain</span><span><i style="background:#4a4f55"></i>Route</span></div>
-<div class="lifts">
-<div><b>Jandri Express</b><span>Télécabine du village vers 3 200 m, l'axe principal pour monter au glacier.</span></div>
-<div><b>Dôme Express</b><span>Funiculaire vers le haut du glacier, vers 3 400 m.</span></div>
-<div><b>Télémixte du Diable</b><span>Côté 1650 sud, vers les pistes d'altitude.</span></div>
-<div><b>Vallée Blanche</b><span>Télésiège du secteur calme et ensoleillé, côté ouest.</span></div>
-<div><b>Petite Aiguille</b><span>Télésiège du village de 1800.</span></div>
-<div><b>Pied Moutet</b><span>Télésiège du versant ouest, en face du village.</span></div>
-<div><b>Télécabine de Venosc</b><span>Relie le village de Venosc, en bas dans la vallée, à la station.</span></div>
-<div><b>Téléskis du glacier</b><span>Pour skier tout en haut, entre 3 000 et 3 600 m.</span></div>
-</div>
-<p class="small" style="color:#9fb8c2">Relief : EU-DEM via OpenTopoData. Pistes, remontées, routes, bâtiments et forêts : © contributeurs OpenStreetMap (ODbL). Plan des pistes et état en direct : <a href="https://www.les2alpes.com/hiver/live/etat-des-pistes-en-live/" target="_blank" rel="noopener">les2alpes.com, infos live</a>.</p>
-</div></section>
-
 <style>
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
@@ -188,13 +143,6 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
 .btn.on{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
-<section class="band" id="logement"><div class="wrap">
-<h2>Où dormir : 900 € maximum, près des pistes</h2>
-<p class="lead">Seuls les appartements à 900 € maximum pour la semaine, ménage et draps compris, à moins de 300 m des pistes, pour 2 adultes du 27/02 au 06/03/2027. Relevés le 5 décembre 2026 sur la centrale officielle de la station. Prix « à partir de » : ménage, draps et caution sont à vérifier sur chaque fiche avant de réserver. Choisissez-en un, le budget se met à jour.</p>
-<div class="lg" id="lg"></div>
-<p class="small">Coût réel = prix affiché + ménage s'il est en plus + 40 € de draps et serviettes s'ils ne sont pas fournis (estimation). Réservez vite : les meilleurs partent avant Noël.</p>
-</div></section>
-
 <style>
 .bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
 .form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
@@ -207,9 +155,62 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .row b{text-align:right;white-space:nowrap}.row small{display:block;font-size:12px;opacity:.7}
 @media(max-width:800px){.bud{grid-template-columns:1fr}.row{grid-template-columns:7.5em minmax(0,1fr) 5em}}
 </style>
-<section class="band" id="budget" style="background:var(--bg2)"><div class="wrap">
-<h2>Le budget, par personne</h2>
-<p class="lead">Tout ce qui est partagé (logement, route, courses) est divisé par deux. Changez les options pour voir le total bouger.</p>
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box .p{font:900 40px/1 Archivo;margin:6px 0}.box ul{padding-left:18px;margin:10px 0 0}.box li{margin:4px 0}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<style>
+.todo{display:grid;gap:10px}.td{display:grid;grid-template-columns:auto 7.5em minmax(0,1fr);gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.td input{width:24px;height:24px;accent-color:var(--red)}.td .dt{font:800 15px Archivo}.td.done{opacity:.55}.td.done b{text-decoration:line-through}.td .urg{color:var(--red);font-weight:700}.td span{display:block;font-size:14px;color:var(--mute)}
+.jj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.tl b{font:800 18px Archivo;white-space:nowrap}.tl span{display:block;color:var(--mute);font-size:14px}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.wd{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.wd b{display:block;font:800 15px Archivo}.wd .t{font:800 22px Archivo}.wd span{display:block;font-size:13px;color:var(--mute)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}.lk{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.lk b{display:block}.lk span{font-size:14px;color:var(--mute)}.lk:hover{border-color:var(--red)}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:800px){.jj{grid-template-columns:1fr}.td{grid-template-columns:auto 6em minmax(0,1fr)}}
+</style>
+<style>
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,12em);gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;align-items:baseline}
+.day .d{font:900 22px/1.1 Archivo}.day .d small{display:block;font:500 13px Inter;color:var(--mute)}
+.day.party{border-color:var(--red)}.day .ev{font-weight:600}.day .din{color:var(--mute);font-size:15px}
+@media(max-width:700px){.day{grid-template-columns:1fr;gap:4px}}
+</style>
+<style>
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.it label{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);cursor:pointer}
+.it input{width:24px;height:24px;accent-color:var(--red)}
+.prog{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 18px}.prog div{flex:1 1 220px}.prog b{font:900 26px Archivo}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--red)}
+</style>
+<style>
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ig .box h3{margin-bottom:6px}.ig .box p{margin:0;color:var(--mute);font-size:15px}
+.src{columns:2 300px;padding-left:18px}.src li{margin:0 0 6px;break-inside:avoid}
+footer{padding:30px max(5vw,16px);background:var(--slate);color:#cfe1e8;font-size:14px}
+</style>
+<section class="facts" aria-label="Chiffres clés">
+<div><b>3 600 m</b><span>sommet du glacier, départ à 1 300 m</span></div>
+<div><b>220 km</b><span>de pistes de ski alpin, 48 remontées</span></div>
+<div><b class="nw" id="fPP">≈ 1 185 €</b><span>par personne, tout compris (budget ci-dessous)</span></div>
+<div><b>2 jours</b><span>offerts à l'Alpe d'Huez avec un forfait 6 jours</span></div>
+</section>
+<div class="chap" id="ch1"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Chalet_lodge.jpg/1280px-Chalet_lodge.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Chalet_lodge.jpg/960px-Chalet_lodge.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Chalet_lodge.jpg/1280px-Chalet_lodge.jpg 1600w" sizes="100vw" alt="Chalet sous la neige aux Deux Alpes" loading="lazy" decoding="async" style="object-position:center 35%" onerror="this.remove()"><div class="ct"><span class="no">1</span><div><h2>Préparer</h2><p>À faire, logement, budget.</p></div></div><a class="cr" href="https://commons.wikimedia.org/wiki/File:Chalet_lodge.jpg" target="_blank" rel="noopener">Photo Christophe Eyquem, CC BY 3.0</a></div>
+<section class="band" id="avant"><div class="wrap">
+<h2>Ce qu'il reste à faire</h2>
+<p class="lead">Dans l'ordre des dates. Les coches restent enregistrées sur ton téléphone. <span id="tdleft"></span></p>
+<div class="todo" id="todo"></div>
+</div></section>
+<section class="band alt" id="logement"><div class="wrap">
+<h2>Où dormir</h2>
+<p class="lead">900 € maximum la semaine, ménage et draps compris, à 300 m des pistes au plus, pour 2 du 27/02 au 06/03. La liste suit la centrale officielle de la station.</p><p class="maj" id="lmaj"><span class="dot"></span>Relevé du 5 décembre 2026</p>
+<div class="lg" id="lg"></div>
+<details class="more"><summary>Comment le prix est calculé</summary><p>Coût réel = prix affiché + ménage s'il est en plus + 40 € de draps et serviettes s'ils ne sont pas fournis (estimation). La page relit la centrale officielle chaque matin : un logement réservé passe en « Plus dispo », un nouveau logement sous 900 € apparaît avec l'étiquette « Nouveau ». Pour ceux-là, le ménage reste à vérifier sur la fiche.</p></details>
+</div></section>
+<section class="band" id="budget" ><div class="wrap">
+<h2>Le budget</h2>
+<p class="lead">Par personne : ce qui est partagé (logement, route, courses) est divisé par deux. Change les options, le total suit.</p>
 <div class="bud">
 <div class="form">
 <label>Logement<select id="iLog"></select></label>
@@ -221,40 +222,33 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 </div>
 <div class="tot" aria-live="polite"><div class="big" id="bTot">–</div><div class="sub">par personne · <span id="bBoth">–</span> pour vous deux</div><div id="bRows"></div>
 <p style="font-size:13px;opacity:.75;margin:16px 0 0">Officiel : forfait, logement, taxe de séjour, parking, car Transaltitude. « À partir de » : Skiset, trains et bus. Estimations : courses et soirées. Carburant et péages : calcul Mappy.</p></div>
-</div></div></section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
-.box .p{font:900 40px/1 Archivo;margin:6px 0}.box ul{padding-left:18px;margin:10px 0 0}.box li{margin:4px 0}
-@media(max-width:800px){.two{grid-template-columns:1fr}}
-</style>
-<section class="band" id="forfait"><div class="wrap">
-<h2>Forfait et location de skis</h2>
+</div>
+<h3 class="sub3" id="forfait">Forfait et location de skis</h3>
 <div class="two">
-<div class="box"><h3>Forfait 6 jours adulte</h3><div class="p">333 €</div><p class="mute" style="margin:0">Tarif officiel saison 19/12/2026 – 09/04/2027, valable du dimanche 28/02 au vendredi 5/03.</p>
-<ul><li>Le Pack Tribu (318 €) demande 3 adultes minimum : il ne marche pas à deux.</li><li>Avec 6 jours consécutifs : 2 jours offerts à l'Espace Alpe d'Huez, 4 jours dans la Grande Galaxie (Serre-Chevalier, Montgenèvre…), −25 % sur la journée à La Grave.</li><li>Achat en ligne sur <a href="https://www.skipass-2alpes.com/fr/tarifs" target="_blank" rel="noopener">skipass-2alpes.com</a>, pas de file au guichet.</li></ul></div>
+<div class="box ph-box"><img class="bx" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Les_Deux_Alpes_%2825059881%29.jpeg/1280px-Les_Deux_Alpes_%2825059881%29.jpeg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Les_Deux_Alpes_%2825059881%29.jpeg/960px-Les_Deux_Alpes_%2825059881%29.jpeg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Les_Deux_Alpes_%2825059881%29.jpeg/1280px-Les_Deux_Alpes_%2825059881%29.jpeg 1600w" sizes="100vw" alt="Skieurs aux Deux Alpes" loading="lazy" decoding="async" style="object-position:center 40%" onerror="this.remove()"><h3>Forfait 6 jours adulte</h3><div class="p">333 €</div><p class="mute" style="margin:0">Tarif officiel saison 19/12/2026 – 09/04/2027, valable du dimanche 28/02 au vendredi 5/03.</p>
+<details class="more"><summary>Les détails</summary><ul><li>Le Pack Tribu (318 €) demande 3 adultes minimum : il ne marche pas à deux.</li><li>Avec 6 jours consécutifs : 2 jours offerts à l'Espace Alpe d'Huez, 4 jours dans la Grande Galaxie (Serre-Chevalier, Montgenèvre…), −25 % sur la journée à La Grave.</li><li>Achat en ligne sur <a href="https://www.skipass-2alpes.com/fr/tarifs" target="_blank" rel="noopener">skipass-2alpes.com</a>, pas de file au guichet.</li></ul></details></div>
 <div class="box"><h3>Location chez Skiset</h3><div class="p">dès 126 €</div><p class="mute" style="margin:0">Gamme Éco à 21 €/jour × 6 jours, tarif « à partir de » publié par Skiset.</p>
-<ul><li>Éco 21 € · Découverte 25 € · Sensation 28 € · Excellence 34 € · Premium 38 € par jour.</li><li>Jusqu'à −50 % en réservant en ligne par rapport au prix en magasin, selon Skiset.</li><li>7 magasins dans la station : prenez le plus proche du logement. Prix exact sur <a href="https://www.skiset.com/station-ski/les-deux-alpes" target="_blank" rel="noopener">skiset.com</a> en choisissant le 28/02/2027.</li></ul></div>
+<details class="more"><summary>Les détails</summary><ul><li>Éco 21 € · Découverte 25 € · Sensation 28 € · Excellence 34 € · Premium 38 € par jour.</li><li>Jusqu'à −50 % en réservant en ligne par rapport au prix en magasin, selon Skiset.</li><li>7 magasins dans la station : prenez le plus proche du logement. Prix exact sur <a href="https://www.skiset.com/station-ski/les-deux-alpes" target="_blank" rel="noopener">skiset.com</a> en choisissant le 28/02/2027.</li></ul></details></div>
 </div></div></section>
-
-<style>
-.todo{display:grid;gap:10px}.td{display:grid;grid-template-columns:auto 7.5em minmax(0,1fr);gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.td input{width:24px;height:24px;accent-color:var(--red)}.td .dt{font:800 15px Archivo}.td.done{opacity:.55}.td.done b{text-decoration:line-through}.td .urg{color:var(--red);font-weight:700}.td span{display:block;font-size:14px;color:var(--mute)}
-.jj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.tl b{font:800 18px Archivo;white-space:nowrap}.tl span{display:block;color:var(--mute);font-size:14px}
-.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.wd{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.wd b{display:block;font:800 15px Archivo}.wd .t{font:800 22px Archivo}.wd span{display:block;font-size:13px;color:var(--mute)}
-.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}.lk{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.lk b{display:block}.lk span{font-size:14px;color:var(--mute)}.lk:hover{border-color:var(--red)}
-.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:800px){.jj{grid-template-columns:1fr}.td{grid-template-columns:auto 6em minmax(0,1fr)}}
-</style>
-<section class="band" id="avant"><div class="wrap">
-<h2>Avant de partir : ce qu'il reste à faire</h2>
-<p class="lead">Dans l'ordre des dates. Coche au fur et à mesure (les coches restent sur ton appareil). <span id="tdleft"></span></p>
-<div class="todo" id="todo"></div>
+<div class="chap" id="ch2"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/White_highland_%28Unsplash%29.jpg/1920px-White_highland_%28Unsplash%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/White_highland_%28Unsplash%29.jpg/960px-White_highland_%28Unsplash%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/White_highland_%28Unsplash%29.jpg/1920px-White_highland_%28Unsplash%29.jpg 1600w" sizes="100vw" alt="Montagnes enneigées au-dessus des Deux Alpes" loading="lazy" decoding="async" style="object-position:center 55%" onerror="this.remove()"><div class="ct"><span class="no">2</span><div><h2>Le voyage</h2><p>Le trajet et le jour du départ.</p></div></div><a class="cr" href="https://commons.wikimedia.org/wiki/File:White_highland_(Unsplash).jpg" target="_blank" rel="noopener">Photo Filip Bunkens, CC0</a></div>
+<section class="band" id="trajet"><div class="wrap">
+<h2>Le trajet</h2>
+<p class="lead">Depuis Blois par l'autoroute : 611 km, 6 h 10 sans bouchons (Mappy). Partir vers 5–6 h le samedi, le jour le plus chargé.</p>
+<div class="route">
+<div class="map"><svg id="rmap" viewBox="0 0 600 460" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Carte du trajet Blois – Les Deux Alpes"></svg></div>
+<div>
+<ol class="stops" id="stops"></ol>
+<span class="pill">Péages 58,10 € l'aller (Mappy)</span><span class="pill">Carburant ≈ 66 € l'aller (Mappy)</span><span class="pill">Parking 40 €/semaine</span><span class="pill">Pneus hiver ou chaînes obligatoires</span>
+<p><a href="https://fr.mappy.com/itineraire/41000-blois/38860-les-deux-alpes" target="_blank" rel="noopener"><b>Voir l'itinéraire et les péages sur Mappy →</b></a></p>
+</div></div>
+<h3 class="sub3" id="transport">Voiture, train ou bus ?</h3>
+<p class="lead">Prix aller-retour par personne, de Blois ou d'Orléans, du moins cher au plus cher. La voiture par l'autoroute, péages compris, sert de plafond.</p>
+<div class="tr" id="tr"></div>
+<details class="more"><summary>Options écartées et précisions</summary><p>Écarté car plus cher que la voiture : train Orléans → Lyon + bus (≈ 277 €), FlixBus Blois → Lyon (dès 74 € l'aller). Si l'un de vous part de Blois pour une option au départ d'Orléans, ajoutez le TER Blois → Orléans (non compté). Le tarif Transaltitude moins de 26 ans suppose qu'Eliot a moins de 26 ans, sinon 42 €.</p></details>
 </div></section>
-
-<section class="band" id="jourj" style="background:var(--bg2)"><div class="wrap">
-<h2>Le jour J : samedi 27 février</h2>
-<p class="lead">Le déroulé de la journée, la météo en direct sur place et tout ce qu'il faut avoir sous la main.</p>
+<section class="band alt" id="jourj"><div class="wrap">
+<h2>Le jour J</h2>
+<p class="lead">Samedi 27 février : le déroulé, la météo en direct et les numéros utiles.</p>
 <div class="jj">
 <div><h3>La journée, heure par heure</h3><ol class="tl" id="tl"></ol></div>
 <div><h3>Météo aux 2 Alpes</h3><div class="tabs" id="wtabs"><button data-w="0" aria-pressed="true">Station 1 650 m</button><button data-w="1" aria-pressed="false">Glacier 3 200 m</button></div><div class="wx" id="wx"><p class="small">Chargement de la météo…</p></div><p class="small" id="wsrc">Prévisions Open-Meteo pour les 7 prochains jours : utile surtout la semaine du départ.</p>
@@ -271,37 +265,39 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 <a class="lk" href="https://www.skiset.com/station-ski/les-deux-alpes" target="_blank" rel="noopener"><b>Location de skis</b><span>Skiset, 7 magasins dans la station</span></a>
 </div>
 </div></section>
-
-<style>
-.days{display:grid;gap:10px}
-.day{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,12em);gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;align-items:baseline}
-.day .d{font:900 22px/1.1 Archivo}.day .d small{display:block;font:500 13px Inter;color:var(--mute)}
-.day.party{border-color:var(--red)}.day .ev{font-weight:600}.day .din{color:var(--mute);font-size:15px}
-@media(max-width:700px){.day{grid-template-columns:1fr;gap:4px}}
-</style>
-<section class="band" id="semaine" style="background:var(--bg2)"><div class="wrap">
+<div class="chap" id="ch3"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg/1920px-Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg/960px-Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg/1920px-Les_Deux_Alpes_domaine_skiable_%40_Mais.jpg 1600w" sizes="100vw" alt="Le domaine skiable des Deux Alpes" loading="lazy" decoding="async" style="object-position:center 50%" onerror="this.remove()"><div class="ct"><span class="no">3</span><div><h2>Sur place</h2><p>La station en 3D et la semaine.</p></div></div><a class="cr" href="https://commons.wikimedia.org/wiki/File:Les_Deux_Alpes_domaine_skiable_@_Mais.jpg" target="_blank" rel="noopener">Photo Rémih, CC BY-SA 4.0</a></div>
+<section class="band st3" id="station"><div class="wrap">
+<h2>La station en 3D</h2>
+<p class="lead">Le vrai relief (EU-DEM 25 m) avec les vraies pistes, remontées, routes et bâtiments d'OpenStreetMap. Promène-toi où tu veux : la mini-carte en haut à gauche t'emmène n'importe où d'un seul toucher.</p><p class="small" id="pcount" style="color:#9fb8c2"></p>
+<div class="view" id="view"><div class="load" id="vload">Chargement de la montagne…</div><div class="tip" id="tip"></div></div>
+<div class="ctrl2" role="toolbar" aria-label="Vue 3D"><button id="bGen">Vue générale</button><button id="bVil">Village</button><button id="bGla">Glacier</button><button id="bPlan">Plan vu du ciel</button><button id="bRide" class="hot">Monter en télécabine</button><span class="sep"></span><button id="bAuto" aria-pressed="true">Tour auto</button><button id="bLbl" aria-pressed="true">Étiquettes</button><button id="bSnow" aria-pressed="false">Neige</button><button id="bEve" aria-pressed="false">Coucher de soleil</button></div>
+<details class="fdet" id="fdet"><summary>Filtres et recherche de piste</summary><div class="fpanel">
+ <div class="fgrp"><span class="fl">Pistes</span><button class="chip" data-f="v" aria-pressed="true"><i style="background:#1f9d55"></i>Vertes</button><button class="chip" data-f="b" aria-pressed="true"><i style="background:#2563eb"></i>Bleues</button><button class="chip" data-f="r" aria-pressed="true"><i style="background:#dc2626"></i>Rouges</button><button class="chip" data-f="n" aria-pressed="true"><i style="background:#111;outline:1px solid #777"></i>Noires</button><button class="chip" data-f="f" aria-pressed="true"><i style="background:#f59e0b"></i>Hors-piste</button><button class="chip" data-f="p" aria-pressed="true"><i style="background:#8b5cf6"></i>Snowpark</button></div>
+ <div class="fgrp"><span class="fl">Remontées</span><button class="chip" data-f="cab" aria-pressed="true">Télécabines</button><button class="chip" data-f="chair" aria-pressed="true">Télésièges</button><button class="chip" data-f="drag" aria-pressed="true">Téléskis</button><span class="fl" style="margin-left:10px">Décor</span><button class="chip" data-f="forest" aria-pressed="true">Forêts</button><button class="chip" data-f="bld" aria-pressed="true">Bâtiments</button></div>
+ <div class="fgrp"><span class="fl">Trouver</span><input id="psearch" list="plist" placeholder="Nom d'une piste : Diable, Côte Brune…" aria-label="Chercher une piste"><datalist id="plist"></datalist><button class="chip" id="pclear">Effacer</button><button class="chip hot" id="bHome">Notre logement</button></div>
+ <p class="pinfo" id="pinfo" aria-live="polite">Tape le nom d'une piste pour la voir surlignée en jaune et y voler.</p>
+</div>
+</details>
+<details class="more"><summary>Légende et remontées principales</summary><div class="legend"><span><i style="background:#2ca35a"></i>Verte</span><span><i style="background:#2b6fe0"></i>Bleue</span><span><i style="background:#e03a2f"></i>Rouge</span><span><i style="background:#111;outline:1px solid #888"></i>Noire</span><span><i style="background:repeating-linear-gradient(90deg,#f59e0b 0 6px,transparent 6px 10px)"></i>Hors-piste balisé</span><span><i style="background:#8b5cf6"></i>Snowpark</span><span><i style="background:#2f4f44"></i>Forêt</span><span><i style="background:#ffd23f"></i>Télécabine, télésiège</span><span><i style="background:#c8a83a"></i>Téléski</span><span><i style="background:repeating-linear-gradient(90deg,#ffd23f 0 5px,transparent 5px 9px)"></i>Funiculaire souterrain</span><span><i style="background:#4a4f55"></i>Route</span></div>
+<div class="lifts">
+<div><b>Jandri Express</b><span>Télécabine du village vers 3 200 m, l'axe principal pour monter au glacier.</span></div>
+<div><b>Dôme Express</b><span>Funiculaire vers le haut du glacier, vers 3 400 m.</span></div>
+<div><b>Télémixte du Diable</b><span>Côté 1650 sud, vers les pistes d'altitude.</span></div>
+<div><b>Vallée Blanche</b><span>Télésiège du secteur calme et ensoleillé, côté ouest.</span></div>
+<div><b>Petite Aiguille</b><span>Télésiège du village de 1800.</span></div>
+<div><b>Pied Moutet</b><span>Télésiège du versant ouest, en face du village.</span></div>
+<div><b>Télécabine de Venosc</b><span>Relie le village de Venosc, en bas dans la vallée, à la station.</span></div>
+<div><b>Téléskis du glacier</b><span>Pour skier tout en haut, entre 3 000 et 3 600 m.</span></div>
+</div>
+</details>
+<p class="small" style="color:#9fb8c2">Relief : EU-DEM via OpenTopoData. Pistes, remontées, routes, bâtiments et forêts : © contributeurs OpenStreetMap (ODbL). Plan des pistes et état en direct : <a href="https://www.les2alpes.com/hiver/live/etat-des-pistes-en-live/" target="_blank" rel="noopener">les2alpes.com, infos live</a>.</p>
+</div></section>
+<section class="band" id="semaine"><div class="wrap">
 <h2>La semaine, jour par jour</h2>
 <p class="lead">Ski tous les jours, deux vraies soirées. Les dîners sont des idées pour les courses.</p>
-<div class="days" id="days"></div>
+<div class="wk"><div class="days" id="days"></div><figure class="nuit"><img class="" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Les2Alpes_night_village.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/3/3a/Les2Alpes_night_village.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/3/3a/Les2Alpes_night_village.jpg 1600w" sizes="100vw" alt="Le village des Deux Alpes la nuit" loading="lazy" decoding="async" style="object-position:center" onerror="this.remove()"><figcaption>Le soir au village · <a href="https://commons.wikimedia.org/wiki/File:Les2Alpes_night_village.jpg" target="_blank" rel="noopener">photo Petr Valášek, CC BY-SA 3.0</a></figcaption></figure></div>
 </div></section>
-
-<style>
-.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.it label{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);cursor:pointer}
-.it input{width:24px;height:24px;accent-color:var(--red)}
-.prog{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 18px}.prog div{flex:1 1 220px}.prog b{font:900 26px Archivo}
-.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--red)}
-</style>
-
-
-<style>
-.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.ig .box h3{margin-bottom:6px}.ig .box p{margin:0;color:var(--mute);font-size:15px}
-.src{columns:2 300px;padding-left:18px}.src li{margin:0 0 6px;break-inside:avoid}
-footer{padding:30px max(5vw,16px);background:var(--slate);color:#cfe1e8;font-size:14px}
-</style>
-<section class="band" id="infos" style="background:var(--bg2)"><div class="wrap">
+<section class="band alt" id="infos"><div class="wrap">
 <h2>Infos pratiques</h2>
 <div class="ig">
 <div class="box"><h3>Équipement voiture</h3><p>Pneus hiver (3PMSF) ou chaînes obligatoires dans les Deux Alpes du 1er novembre au 31 mars, selon la préfecture de l'Isère.</p></div>
@@ -311,8 +307,7 @@ footer{padding:30px max(5vw,16px);background:var(--slate);color:#cfe1e8;font-siz
 <div class="box"><h3>Sur place</h3><p>Navettes gratuites dans la station. Carte d'identité demandée par le loueur de skis.</p></div>
 <div class="box"><h3>Calendrier</h3><p>Réserver le logement avant le 18/12/2026. Forfaits et location en janvier. Départ le 27/02 vers 5–6 h.</p></div>
 </div>
-<h3 style="margin-top:36px">Sources</h3>
-<ul class="src">
+<details class="more" style="margin-top:28px"><summary>Toutes les sources</summary><ul class="src">
 <li><a href="https://booking.les2alpes.com/booking?action=result&amp;reload=1&amp;redirectionUrl=0&amp;cid=5&amp;target=&amp;MOTEUR_TYPES_PRESTATAIRE=HEBERGEMENT_SELECT&amp;type_prestataire=G&amp;datedeb=27%2F02%2F2027&amp;datefin=06%2F03%2F2027&amp;duree=7&amp;adultes=2&amp;enfants=0" target="_blank" rel="noopener">Logements : centrale officielle Les 2 Alpes Réservation</a></li>
 <li><a href="https://www.les2alpes.com/hiver/skier-aux-2-alpes/preparer-sa-journee-de-ski/acheter-mon-ski-pass/" target="_blank" rel="noopener">Forfaits : Office de tourisme Les 2 Alpes</a></li>
 <li><a href="https://www.skipass-2alpes.com/fr/tarifs" target="_blank" rel="noopener">Forfaits et avantages Alpe d'Huez : billetterie officielle</a></li>
@@ -320,8 +315,62 @@ footer{padding:30px max(5vw,16px);background:var(--slate);color:#cfe1e8;font-siz
 <li><a href="https://taxedesejour.ofeaweb.fr/Content/configuration/lesdeuxalpes/ImprimesDeclaratif/TARIFS%20TAXE%20DE%20SEJOUR%202027.pdf" target="_blank" rel="noopener">Taxe de séjour 2027 : mairie</a></li>
 <li><a href="https://www.les2alpes.com/app/uploads/les-deux-alpes/2025/12/HIVER-2026-STATIONNEMENT-LES-2-ALPES.pdf" target="_blank" rel="noopener">Stationnement : mairie</a></li>
 <li><a href="https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipement-obligatoire-en-periode-hivernale" target="_blank" rel="noopener">Équipement hivernal : préfecture de l'Isère</a></li>
-</ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Les2Alpes.jpg" target="_blank" rel="noopener">Photo : Data 2 Alpes / Luka Leroy, CC BY-SA 4.0 (Wikimedia Commons)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chalet_lodge.jpg" target="_blank" rel="noopener">Photo : Christophe Eyquem, CC BY 3.0 (Wikimedia Commons)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:White_highland_(Unsplash).jpg" target="_blank" rel="noopener">Photo : Filip Bunkens, CC0 (Wikimedia Commons)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Les_Deux_Alpes_domaine_skiable_@_Mais.jpg" target="_blank" rel="noopener">Photo : Rémih, CC BY-SA 4.0 (Wikimedia Commons)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Les2Alpes_night_village.jpg" target="_blank" rel="noopener">Photo : Petr Valášek, CC BY-SA 3.0 (Wikimedia Commons)</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Les_Deux_Alpes_(25059881).jpeg" target="_blank" rel="noopener">Photo : Dennis Zeitz, CC BY-SA 3.0 (Wikimedia Commons)</a></li></ul></details>
 </div></section>
+<style>
+.alt{background:var(--bg2)}
+.hero .hph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,28,.35) 0%,rgba(8,22,28,.05) 35%,rgba(8,22,28,.72) 100%)}
+.cr{position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:6px;z-index:2}
+.chap{position:relative;min-height:clamp(230px,34vw,400px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:linear-gradient(135deg,#1d4a5c,#0f2229)}
+.chap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,28,0) 30%,rgba(8,22,28,.78) 100%)}
+.chap .ct{position:relative;z-index:1;display:flex;gap:18px;align-items:flex-end;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(22px,3.5vw,40px)}
+.chap .no{font:900 clamp(64px,10vw,120px)/.8 Archivo;color:var(--red);text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.chap h2{font-size:clamp(34px,6vw,64px);margin:0 0 4px;text-shadow:0 2px 18px rgba(0,0,0,.4)}.chap p{margin:0;font-size:17px;opacity:.92}
+.maj{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin:-14px 0 22px}
+.maj .dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.maj.live .dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+details.more{margin-top:14px;font-size:15px}details.more>summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-weight:700;font-size:14px;flex:none}
+details.more[open]>summary::before{content:"−"}details.more>summary::-webkit-details-marker{display:none}
+.sub3{font-size:clamp(24px,3vw,32px);font-weight:900;margin:clamp(36px,5vw,56px) 0 16px}
+.ph-box{overflow:hidden}.ph-box .bx{display:block;width:calc(100% + 44px);margin:-22px -22px 16px;height:170px;object-fit:cover}
+.card.gone{opacity:.55}.card.gone .tag{color:var(--mute)}.card .tag.new{color:#16a34a}.card .old{text-decoration:line-through;color:var(--mute);font-size:14px;margin-left:6px;font-family:Inter}
+.warn{background:#fff4e5;color:#7a3e00;border:1px solid #ffd59a;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:18px;align-items:start}
+.nuit{margin:0;position:sticky;top:80px;border-radius:18px;overflow:hidden;background:var(--slate);aspect-ratio:3/4}
+.nuit img{width:100%;height:100%;object-fit:cover;display:block}.nuit figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.7))}.nuit a{color:#fff}
+@media(max-width:860px){.wk{grid-template-columns:1fr}.nuit{position:relative;top:0;aspect-ratio:16/9;order:-1}}
+/* 3D */
+.view .mini{position:absolute;left:10px;top:10px;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:crosshair;z-index:2;background:#dfe9ee}
+.view .zbtn{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:2}
+.view .zbtn button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:#0f2229;font:700 22px/1 Inter;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.view .zbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.view .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(8,20,26,.85);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;z-index:2;pointer-events:none;transition:opacity .6s;text-align:center;max-width:calc(100% - 130px)}
+.view .hint.off{opacity:0}
+.view.full{position:fixed;inset:0;z-index:60;height:100svh!important;border-radius:0}
+body.noscroll{overflow:hidden}
+.fdet{margin-top:12px}.fdet>summary{cursor:pointer;list-style:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;border:1px solid #2c4b56;border-radius:12px;padding:0 14px;background:#16303a}
+.fdet>summary::-webkit-details-marker{display:none}.fdet>summary::after{content:"▾";opacity:.7}.fdet[open]>summary::after{content:"▴"}
+.st3 details.more>summary{color:#9fb8c2}
+@media(max-width:760px){
+ .hero{min-height:82svh}.hero h1{font-size:clamp(44px,13vw,64px)}
+ .band{padding:34px 16px}.lead{margin-bottom:20px;font-size:15.5px}
+ .cd div{min-width:0;flex:1;padding:8px 10px}.cd b{font-size:28px}
+ .facts div{padding:16px 14px}.facts b{font-size:24px}
+ .chap{min-height:210px}.chap .no{font-size:60px}.chap p{font-size:15px}
+ .view{height:64svh!important;border-radius:16px}
+ .ctrl2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.ctrl2 button{flex:none}.ctrl2 .sep{display:none}
+ .fgrp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.fl{min-width:auto}
+ .fgrp:has(#psearch){flex-wrap:wrap}#psearch{flex:1 1 100%}
+ .opt{padding:16px}.opt .pc b{font-size:26px}
+ .td{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.td .dt{grid-column:2}.td>:last-child{grid-column:2}
+ .tot .big{font-size:56px}.row{grid-template-columns:6.8em minmax(0,1fr) 4.8em;font-size:14px}
+ .card .pr{font-size:28px}.lg{grid-template-columns:1fr}
+ .maj{margin-top:-8px}
+ .view .hint{font-size:12px;bottom:12px;max-width:calc(100% - 80px)}
+}
+</style>
 <footer>Séjour ski de Thomas &amp; <span class="p2n">Eliot</span> · Les Deux Alpes · 27/02 → 06/03/2027 · Prix relevés le 5 décembre 2026.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -381,14 +430,32 @@ const TR=[
 const mxP=Math.max(...TR.map(t=>t.prix)),mxH=Math.max(...TR.map(t=>t.h));
 $('#tr').innerHTML=TR.map(t=>`<article class="opt${t.id==='carlibre'?' best':''}"><div><h3>${esc(t.n)}${t.best?`<span class="badge">${esc(t.best)}</span>`:''}</h3><p class="leg">Départ ${esc(t.dep)} · ${esc(t.route)}</p></div><div class="meters"><div><span>Prix</span><i><u style="width:${(t.prix/mxP*100).toFixed(0)}%"></u></i><span>${eur(t.prix)}</span></div><div><span>Durée</span><i><u class="t" style="width:${(t.h/mxH*100).toFixed(0)}%"></u></i><span>${esc(t.dur)}</span></div></div><div class="pc"><b>${eur(t.prix)}</b><span>aller-retour / pers.</span></div><details><summary>Détail et avis</summary><ul>${t.legs.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p style="margin:8px 0 0"><b>+</b> ${esc(t.plus)}<br><b>−</b> ${esc(t.moins)}</p><p style="margin:6px 0 0"><a href="${esc(t.src[0])}" target="_blank" rel="noopener">Voir sur ${esc(t.src[1])} →</a></p></details></article>`).join('');
 /* logements */
-LOG.forEach(l=>{l.cout=l.prix+(l.menage||0)+(l.linge==='Oui'?0:40)});LOG.splice(0,LOG.length,...LOG.filter(l=>l.cout<=900));
-let sel=store.get('log',0);if(!LOG[sel])sel=0;
+const slug=u=>(u||'').split('?')[0].split('/').pop();
+const coutOf=l=>l.prix+(l.menage||0)+(l.linge==='Oui'?0:40);
+LOG.forEach(l=>{l.cout=coutOf(l);l.s=slug(l.url);l.ok=1});LOG.splice(0,LOG.length,...LOG.filter(l=>l.cout<=900));
+let selS=store.get('logs',null);if(!selS||!LOG.some(l=>l.s===selS))selS=(LOG[store.get('log',0)]||LOG[0]).s;
+let sel=0;const syncSel=()=>{sel=Math.max(0,LOG.findIndex(l=>l.s===selS))};syncSel();
+const frN=n=>n.replace(/\bApartment\b/i,'Appart.').replace(/\bAppartement\b/i,'Appart.').replace(/\bpeoples?\b/i,'pers.').replace(/\bpersonnes\b/i,'pers.').replace(/\bStudio (\d) people/i,'Studio $1 pers.');
+const accFR=a=>(a||'').replace(/ski-in/i,'Ski aux pieds').replace(/\s*to the slopes?/i,' des pistes').replace(/(\d)\s*-\s*(\d)/,'$1 à $2').replace(/ to /,' à ').replace(/^from /i,'');
 function renderL(){
- $('#lg').innerHTML=LOG.slice(0,9).map((l,i)=>`<article class="card${i===sel?' sel':''}"><span class="tag">${i===sel?'Notre choix':esc(l.distance)}</span><h3>${esc(l.nom)}</h3><div class="pr">${eur(l.cout)}</div><span class="small">${eur(l.cout/2)} chacun · affiché ${eur(l.prix)}</span><ul><li>${esc(l.quartier)} · ${esc(l.surface)} m² · ${esc(l.distance)}</li><li>Ménage : ${l.menage==null?'en plus, prix sur la fiche':l.menage===0?'inclus':eur(l.menage)+' en plus'} · Draps : ${l.linge==='Oui'?'fournis':'non fournis'}</li><li>${esc(l.parking)}</li>${l.caution?`<li>Caution ${eur(l.caution)}</li>`:''}</ul><div class="acts"><button class="btn${i===sel?' on':''}" data-i="${i}">${i===sel?'Choisi':'Choisir'}</button><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Fiche officielle</a><a class="btn" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}" target="_blank" rel="noopener">Carte</a></div></article>`).join('');
- $('#iLog').innerHTML=LOG.map((l,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(l.nom)} · ${eur(l.cout)}</option>`).join('');
+ const c=LOG[sel];$('#lwarn')&&$('#lwarn').remove();
+ if(c&&!c.ok)$('#lg').insertAdjacentHTML('beforebegin',`<p class="warn" id="lwarn">Notre choix (${esc(c.nom)}) n'apparaît plus sur la centrale : il a sans doute été réservé. Choisis-en un autre.</p>`);
+ $('#lg').innerHTML=LOG.slice(0,12).map((l,i)=>{const me=i===sel;const tag=!l.ok?'Plus dispo':me?'Notre choix':l.neuf?'Nouveau':esc(l.distance);
+  return `<article class="card${me?' sel':''}${l.ok?'':' gone'}"><span class="tag${l.neuf&&!me?' new':''}">${tag}</span><h3>${esc(l.nom)}</h3><div class="pr">${eur(l.cout)}${l.old?`<span class="old">${eur(l.old)}</span>`:''}</div><span class="small">${eur(l.cout/2)} chacun · affiché ${eur(l.prix)}</span><ul><li>${[l.quartier,l.surface?l.surface+' m²':'',l.distance].filter(Boolean).map(esc).join(' · ')}</li><li>Ménage : ${l.menage==null?(l.neuf?'à vérifier sur la fiche':'en plus, prix sur la fiche'):l.menage===0?'inclus':eur(l.menage)+' en plus'} · Draps : ${l.linge==='Oui'?'fournis':'non fournis'}</li>${l.parking?`<li>${esc(l.parking)}</li>`:''}${l.caution?`<li>Caution ${eur(l.caution)}</li>`:''}</ul><div class="acts">${l.ok?`<button class="btn${me?' on':''}" data-i="${i}">${me?'Choisi':'Choisir'}</button>`:''}<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Fiche officielle</a>${l.lat?`<a class="btn" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}" target="_blank" rel="noopener">Carte</a>`:''}</div></article>`}).join('');
+ $('#iLog').innerHTML=LOG.map((l,i)=>`<option value="${i}"${i===sel?' selected':''}${l.ok?'':' disabled'}>${esc(l.nom)} · ${eur(l.cout)}${l.ok?'':' (plus dispo)'}</option>`).join('');
 }
-$('#lg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sel=+b.dataset.i;store.set('log',sel);renderL();calc();updHome()});
-$('#iLog').addEventListener('change',e=>{sel=+e.target.value;store.set('log',sel);renderL();calc();updHome()});
+const pickL=i=>{selS=LOG[i].s;store.set('logs',selS);syncSel();renderL();calc();updHome()};
+$('#lg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickL(+b.dataset.i)});
+$('#iLog').addEventListener('change',e=>pickL(+e.target.value));
+/* mise à jour automatique : logements.json est réécrit chaque matin par GitHub Actions */
+fetch('logements.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!Array.isArray(d.liste))return;const live=new Map(d.liste.map(x=>[slug(x.url),x]));let nNew=0,nGone=0;
+ LOG.forEach(l=>{const x=live.get(l.s);if(x){l.ok=1;if(x.prix&&Math.abs(x.prix-l.prix)>.5){l.old=l.cout;l.prix=x.prix;l.cout=coutOf(l)}live.delete(l.s)}else{l.ok=0;nGone++}});
+ live.forEach((x,s2)=>{const l={nom:frN(x.nom||'Logement'),quartier:'',surface:x.surface,distance:accFR(x.acces),prix:x.prix,menage:null,linge:'Non',parking:'',caution:0,url:x.url,lat:x.lat,lon:x.lon,s:s2,ok:1,neuf:1};l.cout=coutOf(l);if(l.cout<=900){LOG.push(l);nNew++}});
+ LOG.sort((a,b)=>(b.ok-a.ok)||(a.cout-b.cout));syncSel();renderL();calc();updHome();
+ const dt=new Date(d.maj.replace('Z',':00Z'));const el=$('#lmaj');el.classList.add('live');
+ el.innerHTML=`<span class="dot"></span>Vérifié le ${dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} à ${dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} · ${d.liste.length} sous 900 € sur ${d.vus} lus${nNew?` · ${nNew} nouveau${nNew>1?'x':''}`:''}${nGone?` · ${nGone} plus dispo`:''}`;
+}).catch(()=>{});
 
 /* budget */
 function calc(){
@@ -439,6 +506,12 @@ const PNm={v:'verte',b:'bleue',r:'rouge',n:'noire',f:'hors-piste balisé',p:'sno
 $('#psearch').addEventListener('change',e=>{if(!window.ski3d)return;const n=e.target.value.trim();const hit=window.ski3d.names.find(x=>x[0].toLowerCase()===n.toLowerCase());if(!hit){$('#pinfo').textContent='Aucune piste à ce nom : choisis-en une dans la liste.';return}const r=window.ski3d.focus(hit[0]);if(r)$('#pinfo').textContent=`${hit[0]} : ${r.d==='f'||r.d==='p'?'':'piste '}${PNm[r.d]}, de ${r.top.toLocaleString('fr-FR')} à ${r.bot.toLocaleString('fr-FR')} m, ≈ ${(r.len/1000).toFixed(1).replace('.',',')} km de tracé. Surlignée en jaune.`});
 $('#pclear').addEventListener('click',()=>{$('#psearch').value='';if(window.ski3d)window.ski3d.clear();$('#pinfo').textContent='Tape le nom d’une piste pour la voir surlignée en jaune et y voler.'});
 $('#bHome').addEventListener('click',()=>{if(window.ski3d)window.ski3d.goHome()});
+
+/* navigation : onglet actif */
+{const links=[...document.querySelectorAll('nav.top a')],map={avant:'avant',logement:'logement',budget:'budget',trajet:'trajet',jourj:'jourj',station:'station',semaine:'station',infos:'station',ch1:'avant',ch2:'trajet',ch3:'station'};
+ const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){const n=map[e.target.id];links.forEach(a=>a.classList.toggle('on',a.dataset.n===n))}})},{rootMargin:'-45% 0px -50% 0px'});
+ Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});}
+if(innerWidth>760&&$('#fdet'))$('#fdet').open=true;
 /* semaine */
 const D=[['Sam','27/02','Route Blois → Deux Alpes, courses dans la vallée, clés et skis à récupérer','Pâtes bolognaise'],['Dim','28/02','Premier jour : découverte du domaine, pistes faciles le matin','Chili con carne'],['Lun','01/03','Montée au glacier à 3 600 m si le ciel est dégagé','Raclette'],['Mar','02/03','Ski, puis après-ski · SOIRÉE 1','Poulet curry',1],['Mer','03/03','Journée tranquille, snowpark','Burgers maison'],['Jeu','04/03','Option : un des 2 jours offerts à l’Alpe d’Huez · SOIRÉE 2','Tartiflette',1],['Ven','05/03','Dernier jour de ski, skis rendus avant la fermeture, valises','Restes ou pizzas'],['Sam','06/03','Ménage, état des lieux, clés avant 10 h, retour à Blois','–']];
 $('#days').innerHTML=D.map(d=>`<div class="day${d[4]?' party':''}"><div class="d">${d[0]} ${d[1]}<small>${d[0]==='Sam'?'route':'jour de ski'}</small></div><div class="ev">${esc(d[2])}</div><div class="din">Dîner : ${esc(d[3])}</div></div>`).join('');
@@ -482,8 +555,8 @@ function init3D(){
  const hfAt=(x,z)=>{let fx=(x-W0)/WW*TW-.5,fz=(z-Z0)/ZD*TH-.5;fx=Math.max(0,Math.min(TW-1.001,fx));fz=Math.max(0,Math.min(TH-1.001,fz));const i=Math.floor(fx),j=Math.floor(fz),a=fx-i,b=fz-j,k=j*TW+i;return HF[k]*(1-a)*(1-b)+HF[k+1]*a*(1-b)+HF[k+TW]*(1-a)*b+HF[k+TW+1]*a*b};
  const altM=hfAt,H=(x,z)=>Y(hfAt(x,z));
  /* ---------- texture nette (4096 px) ---------- */
- const CW=4096,CH=Math.round(CW*ZD/WW),K=CW/WW;
- const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const cx=cv.getContext('2d');
+ const CL=4096,MOB=matchMedia('(pointer:coarse)').matches||innerWidth<820,CW=MOB?2048:4096,CH=Math.round(CW*ZD/WW),K=CL/WW,CS=CW/CL;
+ const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const cx=cv.getContext('2d');cx.setTransform(CS,0,0,CS,0,0);
  {const BW=2048,BH=Math.round(BW*ZD/WW),lo=document.createElement('canvas');lo.width=BW;lo.height=BH;const lc=lo.getContext('2d'),im=lc.createImageData(BW,BH),dd=im.data;const L=[.5,.62,.6],ln=Math.hypot(...L),e=WW/BW;
   for(let py=0;py<BH;py++){const z=Z0+(py+.5)/BH*ZD;for(let px=0;px<BW;px++){const x=W0+(px+.5)/BW*WW,k=py*BW+px,m=hfAt(x,z);
    const dx=(hfAt(x+e,z)-hfAt(x-e,z))/(2*e*U),dz=(hfAt(x,z+e)-hfAt(x,z-e))/(2*e*U),s=Math.hypot(dx,dz);
@@ -491,7 +564,7 @@ function init3D(){
    let c=[247,249,252];if(m<1150)c=[236,240,242];
    const r=ss(.95,1.4,s)*(.7+.3*vn(x*.8,z*.8));if(r>0){const rc=[112,106,100];c=c.map((v,j)=>v*(1-r*.85)+rc[j]*r*.85)}
    const gr=(hash(px,py)-.5)*5,lt=.74+.27*sh,cool=1-sh;dd[k*4]=Math.min(255,c[0]*lt-22*cool+gr);dd[k*4+1]=Math.min(255,c[1]*lt-10*cool+gr);dd[k*4+2]=Math.min(255,c[2]*lt+6*cool+gr);dd[k*4+3]=255}}
-  lc.putImageData(im,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(lo,0,0,CW,CH)}
+  lc.putImageData(im,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(lo,0,0,CL,CH/CS)}
  const toC=p=>[(p[0]-W0)*K,(p[1]-Z0)*K];
  const path=(pts,close)=>{cx.beginPath();pts.forEach((p,i)=>{const[a,b]=toC(p);i?cx.lineTo(a,b):cx.moveTo(a,b)});if(close)cx.closePath()};
  const fillPoly=(pts,style)=>{path(pts,true);cx.fillStyle=style;cx.fill()};
@@ -508,18 +581,18 @@ function init3D(){
  const PCOL={v:'#1f9d55',b:'#2563eb',r:'#dc2626',n:'#111111',f:'#f59e0b',p:'#8b5cf6',c:'#94a3b8'},PNAME={v:'verte',b:'bleue',r:'rouge',n:'noire',f:'hors-piste balisé (freeride)',p:'snowpark',c:'liaison'};
  const pistes=O.piste;const baseCv=document.createElement('canvas');baseCv.width=CW;baseCv.height=CH;baseCv.getContext('2d').drawImage(cv,0,0);
  const RW=[2.6,3.8,5.2,7];const F={v:1,b:1,r:1,n:1,f:1,p:1,c:1,cab:1,chair:1,drag:1,forest:1,bld:1};let HL='';
- const paint=()=>{cx.drawImage(baseCv,0,0);
+ const paint=()=>{cx.setTransform(1,0,0,1,0,0);cx.drawImage(baseCv,0,0);cx.setTransform(CS,0,0,CS,0,0);
   O.parea.forEach(([d,,p])=>{if(!F[d])return;fillPoly(p,'rgba(255,255,255,.8)');path(p,true);cx.lineWidth=2;cx.strokeStyle=PCOL[d]+'99';cx.stroke()});
   pistes.forEach(([d,,p])=>{if(F[d]&&d!=='f'&&d!=='c')stroke(p,20,'rgba(255,255,255,.97)')});
   if(HL)pistes.forEach(([d,n,p])=>{if(n===HL)stroke(p,34,'rgba(250,204,21,.95)')});
   pistes.forEach(([d,n,p])=>{if(!F[d]&&n!==HL)return;if(d==='f')stroke(p,3,PCOL.f,[10,8]);else if(d==='c')stroke(p,3,PCOL.c,[6,6]);else stroke(p,n===HL?9:6.5,PCOL[d])});
   O.road.forEach(([c,,,p])=>stroke(p,RW[c]+2,'rgba(250,250,250,.95)'));O.road.forEach(([c,,,p])=>stroke(p,RW[c],c>=2?'#4b5058':'#6a7078'));
-  O.bld.forEach(([,p])=>{fillPoly(p,'#8c8279')});if(window.__tex)window.__tex.needsUpdate=true};
+  O.bld.forEach(([,p])=>{fillPoly(p,'#8c8279')});if(window.__tex)window.__tex.needsUpdate=true;if(window.__mm)window.__mm()};
  paint();let pT=0;const repaint=()=>{clearTimeout(pT);pT=setTimeout(paint,40)};
  const tex=new THREE.CanvasTexture(cv);window.__tex=tex;
  /* ---------- rendu ---------- */
  const W=()=>view.clientWidth,Hh=()=>view.clientHeight;
- const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setSize(W(),Hh());ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;view.prepend(ren.domElement);
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(MOB?1.5:2,devicePixelRatio));ren.setSize(W(),Hh());ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;view.prepend(ren.domElement);
  tex.anisotropy=ren.capabilities.getMaxAnisotropy();
  const sc=new THREE.Scene();
  const skyTex=(top,mid,bot)=>{const c=document.createElement('canvas');c.width=2;c.height=256;const q=c.getContext('2d'),gr=q.createLinearGradient(0,0,0,256);gr.addColorStop(0,top);gr.addColorStop(.6,mid);gr.addColorStop(1,bot);q.fillStyle=gr;q.fillRect(0,0,2,256);return new THREE.CanvasTexture(c)};
@@ -606,9 +679,42 @@ function init3D(){
   names:Object.keys(byN).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>[n,byN[n].d])};
  if(window.__pendingHome)window.ski3d.setHome(...window.__pendingHome);if(window.__onSki3d)window.__onSki3d();
  /* ---------- contrôles ---------- */
- const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(-10,32,-20);ctl.enableDamping=true;ctl.maxPolarAngle=1.42;ctl.minDistance=4;ctl.maxDistance=900;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.35;
+ const ctl=new THREE.MapControls(cam,ren.domElement);ctl.target.set(-10,32,-20);ctl.enableDamping=true;ctl.dampingFactor=.09;ctl.screenSpacePanning=false;ctl.maxPolarAngle=1.42;ctl.minDistance=2;ctl.maxDistance=900;ctl.enableZoom=false;ctl.rotateSpeed=.55;ctl.autoRotate=!reduce&&!MOB;ctl.autoRotateSpeed=.35;
  const tg2=(id,on)=>$(id).setAttribute('aria-pressed',String(on));tg2('#bAuto',ctl.autoRotate);
- let goal=null,ride=null;const fly=(p,t)=>{ride=null;ctl.enabled=true;goal={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};ctl.autoRotate=false;tg2('#bAuto',false)};
+ let goal=null,ride=null;const stopAuto=()=>{if(ctl.autoRotate){ctl.autoRotate=false;tg2('#bAuto',false)}};
+ const fly=(p,t)=>{ride=null;ctl.enabled=true;goal={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};stopAuto()};
+ ctl.addEventListener('start',()=>{goal=null;stopAuto();hint.classList.add('off')});
+ /* se balader : zoom vers le doigt ou la souris, double-clic pour y aller, mini-carte */
+ const el=ren.domElement,ndc=new THREE.Vector2(),zr=new THREE.Raycaster();
+ const ground=(o,d)=>{let t=0,pt=new THREE.Vector3();for(let i=0;i<900;i++){t+=1.5;pt.copy(o).addScaledVector(d,t);if(pt.x<W0-50||pt.x>W1+50||pt.z<Z0-50||pt.z>Z1+50){if(d.y>=0)return null;continue}if(pt.y<=H(pt.x,pt.z)){let a=t-1.5,b=t;for(let k=0;k<12;k++){const m=(a+b)/2;pt.copy(o).addScaledVector(d,m);if(pt.y<=H(pt.x,pt.z))b=m;else a=m}pt.copy(o).addScaledVector(d,b);return pt}}return null};
+ const pick=(x,y)=>{const r=el.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);zr.setFromCamera(ndc,cam);return ground(zr.ray.origin,zr.ray.direction)};
+ const clampT=()=>{const t=ctl.target,dx=Math.max(W0,Math.min(W1,t.x))-t.x,dz=Math.max(Z0,Math.min(Z1,t.z))-t.z;if(dx||dz){t.x+=dx;t.z+=dz;cam.position.x+=dx;cam.position.z+=dz}};
+ const zoomAt=(x,y,k)=>{goal=null;stopAuto();hint.classList.add('off');const p=pick(x,y)||ctl.target.clone(),d=cam.position.distanceTo(p),nd=Math.max(2.5,Math.min(700,d*k));k=nd/d;cam.position.sub(p).multiplyScalar(k).add(p);ctl.target.sub(p).multiplyScalar(k).add(p);clampT()};
+ const flyTo=(p,dist)=>{const off=cam.position.clone().sub(ctl.target);off.setLength(Math.min(off.length(),dist));if(off.y<dist*.35)off.y=dist*.35;fly([p.x+off.x,p.y+off.y,p.z+off.z],[p.x,p.y,p.z])};
+ el.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.pow(1.0013,Math.max(-300,Math.min(300,e.deltaMode?e.deltaY*33:e.deltaY))))},{passive:false});
+ el.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);if(p)flyTo(p,Math.max(16,cam.position.distanceTo(ctl.target)*.45))});
+ let pinD=0,tap=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ el.addEventListener('touchstart',e=>{if(e.touches.length===2)pinD=tdist(e.touches);if(e.touches.length===1){const t=e.touches[0];tap=tap&&performance.now()-tap.t<320&&Math.hypot(t.clientX-tap.x,t.clientY-tap.y)<36?{dbl:1,x:t.clientX,y:t.clientY}:{t:performance.now(),x:t.clientX,y:t.clientY,mv:0}}else tap=null},{passive:true});
+ el.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinD){const d=tdist(e.touches),t=e.touches;zoomAt((t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,pinD/d);pinD=d}else if(tap&&e.touches.length===1){const t=e.touches[0];if(Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>12)tap=null}},{passive:true});
+ el.addEventListener('touchend',e=>{if(e.touches.length<2)pinD=0;if(tap&&tap.dbl){const p=pick(tap.x,tap.y);if(p)flyTo(p,Math.max(16,cam.position.distanceTo(ctl.target)*.45));tap=null}},{passive:true});
+ el.tabIndex=0;el.setAttribute('aria-label','Carte 3D : flèches pour se déplacer, + et − pour zoomer');
+ el.addEventListener('keydown',e=>{const f=cam.position.clone().sub(ctl.target).setY(0).normalize().negate(),r=new THREE.Vector3(-f.z,0,f.x),st=Math.max(2,cam.position.distanceTo(ctl.target)*.08);let m=null;
+  if(e.key==='ArrowUp')m=f.multiplyScalar(st);else if(e.key==='ArrowDown')m=f.multiplyScalar(-st);else if(e.key==='ArrowLeft')m=r.multiplyScalar(-st);else if(e.key==='ArrowRight')m=r.multiplyScalar(st);
+  else if(e.key==='+'||e.key==='='){const b=el.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,.8);e.preventDefault()}else if(e.key==='-'){const b=el.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,1.25);e.preventDefault()}
+  if(m){e.preventDefault();goal=null;stopAuto();cam.position.add(m);ctl.target.add(m);clampT()}});
+ const hint=document.createElement('div');hint.className='hint';hint.innerHTML=MOB?'1 doigt : se déplacer · 2 doigts : zoomer et tourner · double tap : y aller':'Glisser : se déplacer · clic droit : tourner · molette : zoomer là où est la souris · double-clic : y aller';view.appendChild(hint);setTimeout(()=>hint.classList.add('off'),9000);
+ const zb=document.createElement('div');zb.className='zbtn';zb.innerHTML='<button aria-label="Zoomer">+</button><button aria-label="Dézoomer">−</button><button aria-label="Plein écran" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';view.appendChild(zb);
+ const fsB=zb.children[2],FS_IN=fsB.innerHTML,FS_OUT='<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ const setFull=on=>{view.classList.toggle('full',on);document.body.classList.toggle('noscroll',on);fsB.setAttribute('aria-pressed',String(on));fsB.innerHTML=on?FS_OUT:FS_IN;fsB.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran')};
+ fsB.onclick=()=>setFull(!view.classList.contains('full'));addEventListener('keydown',e=>{if(e.key==='Escape'&&view.classList.contains('full'))setFull(false)});
+ zb.children[0].onclick=()=>{const b=el.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,.7)};zb.children[1].onclick=()=>{const b=el.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,1.4)};
+ const mm=document.createElement('canvas'),MMW=MOB?118:170,MMH=Math.round(MMW*ZD/WW);mm.className='mini';mm.width=MMW*2;mm.height=MMH*2;mm.style.width=MMW+'px';mm.style.height=MMH+'px';mm.title='Mini-carte : touche un endroit pour y aller';view.appendChild(mm);
+ const mmB=document.createElement('canvas');mmB.width=MMW*2;mmB.height=MMH*2;window.__mm=()=>{const q=mmB.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(cv,0,0,mmB.width,mmB.height)};window.__mm();
+ const mq=mm.getContext('2d');const drawMM=()=>{mq.drawImage(mmB,0,0);const sx=mm.width/WW,tx=(ctl.target.x-W0)*sx,tz=(ctl.target.z-Z0)*sx,a=Math.atan2(ctl.target.x-cam.position.x,ctl.target.z-cam.position.z),d=Math.max(14,Math.min(60,cam.position.distanceTo(ctl.target)*sx*1.2));
+  mq.save();mq.translate(tx,tz);mq.rotate(-a);mq.beginPath();mq.moveTo(0,0);mq.arc(0,0,d,Math.PI/2-.55,Math.PI/2+.55);mq.closePath();mq.fillStyle='rgba(255,59,47,.28)';mq.fill();mq.restore();
+  mq.beginPath();mq.arc(tx,tz,6,0,7);mq.fillStyle='#ff3b2f';mq.fill();mq.lineWidth=3;mq.strokeStyle='#fff';mq.stroke();
+  if(home){mq.beginPath();mq.arc((home.x-W0)*sx,(home.z-Z0)*sx,5,0,7);mq.fillStyle='#facc15';mq.fill();mq.strokeStyle='#0f2229';mq.lineWidth=2;mq.stroke()}};
+ mm.addEventListener('click',e=>{const r=mm.getBoundingClientRect(),x=W0+(e.clientX-r.left)/r.width*WW,z=Z0+(e.clientY-r.top)/r.height*ZD;flyTo(new THREE.Vector3(x,H(x,z),z),Math.min(60,Math.max(25,cam.position.distanceTo(ctl.target))))});
  const VV=P([45.0065,6.1255]),GL=P([44.9975,6.232]);
  $('#bAuto').onclick=()=>{ctl.autoRotate=!ctl.autoRotate;tg2('#bAuto',ctl.autoRotate)};
  $('#bGen').onclick=()=>fly([-230,150,-230],[-10,32,-20]);$('#bVil').onclick=()=>fly([VV[0]+32,H(...VV)+20,VV[1]-40],[VV[0],H(...VV)+1,VV[1]]);$('#bGla').onclick=()=>fly([GL[0]-20,H(...GL)+45,GL[1]-80],[GL[0],H(...GL),GL[1]]);$('#bPlan').onclick=()=>fly([0,520,1],[0,0,0]);
@@ -616,27 +722,30 @@ function init3D(){
  let lblOn=true;$('#bLbl').onclick=()=>{lblOn=!lblOn;tg2('#bLbl',lblOn);if(!lblOn)els.forEach(e=>e.style.display='none')};
  $('#bSnow').onclick=()=>{snow.visible=!snow.visible;tg2('#bSnow',snow.visible)};
  let eve=false;$('#bEve').onclick=()=>{eve=!eve;tg2('#bEve',eve);const s=SKY[eve?'eve':'day'];sc.background=s[0];sc.fog.color.setHex(s[1]);sun.color.setHex(s[2]);sun.intensity=s[3];sun.position.set(...s[4]);hemi.intensity=eve?.45:.7};
- ren.domElement.addEventListener('pointerdown',()=>{goal=null});
  /* ---------- survol : pistes, remontées, altitude ---------- */
  const CELL=4,grid=new Map();O.piste.forEach((pp,i)=>{pp[2].forEach(q=>{const key=Math.floor(q[0]/CELL)+','+Math.floor(q[1]/CELL);let s=grid.get(key);if(!s)grid.set(key,s=new Set());s.add(i)})});
  const segD=(px,pz,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;let t=l?((px-a[0])*dx+(pz-a[1])*dz)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz)};
  const tip=$('#tip'),ray=new THREE.Raycaster();ray.params.Line.threshold=.8;const mouse=new THREE.Vector2();let lastT=0;
- ren.domElement.addEventListener('pointermove',e=>{const now=performance.now();if(now-lastT<70)return;lastT=now;const r=ren.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
+ const tipAt=e=>{const r=ren.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
   let txt='';const hl=ray.intersectObjects(liftLines.filter(l=>l.parent.visible),false)[0],ht=ray.intersectObject(terrain,false)[0];
   if(hl&&(!ht||hl.distance<ht.distance+2))txt=hl.object.userData.tip;
   else if(ht){const x=ht.point.x,z=ht.point.z,m=Math.round(altM(x,z)/10)*10;let best=-1,bd=1.1;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const s=grid.get((Math.floor(x/CELL)+a)+','+(Math.floor(z/CELL)+b));if(s)s.forEach(i=>{const q=O.piste[i][2];for(let j=1;j<q.length;j++){const d=segD(x,z,q[j-1],q[j]);if(d<bd){bd=d;best=i}}})}
    if(best>=0&&!F[O.piste[best][0]])best=-1;if(best>=0){const[d,n,q]=O.piste[best];const t=Math.round(altM(...q[0])),bt=Math.round(altM(...q[q.length-1]));txt=`${d==='f'||d==='p'||d==='c'?'':'Piste '}${PNAME[d]}${n?' · '+n:''} · ${Math.max(t,bt).toLocaleString('fr-FR')} → ${Math.min(t,bt).toLocaleString('fr-FR')} m`}else txt=`Altitude ≈ ${m.toLocaleString('fr-FR')} m`}
-  if(txt){tip.textContent=txt;tip.style.display='block';tip.style.left=Math.min(r.width-270,e.clientX-r.left+14)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}else tip.style.display='none'});
+  if(txt){tip.textContent=txt;tip.style.display='block';tip.style.left=Math.max(4,Math.min(r.width-270,e.clientX-r.left+14))+'px';tip.style.top=(e.clientY-r.top+14)+'px'}else tip.style.display='none'};
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const now=performance.now();if(now-lastT<70)return;lastT=now;tipAt(e)});
+ let pdn=null,tipT=0;el.addEventListener('pointerdown',e=>{pdn=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,t:performance.now()}:null;if(pdn)tip.style.display='none'});el.addEventListener('pointerup',e=>{if(pdn&&performance.now()-pdn.t<350&&Math.hypot(e.clientX-pdn.x,e.clientY-pdn.y)<8){tipAt(e);clearTimeout(tipT);tipT=setTimeout(()=>tip.style.display='none',3500)}pdn=null});
  ren.domElement.addEventListener('pointerleave',()=>{tip.style.display='none'});
  const ro=new ResizeObserver(()=>{ren.setSize(W(),Hh());cam.aspect=W()/Hh();cam.updateProjectionMatrix()});ro.observe(view);
  $('#vload').remove();
- const v=new THREE.Vector3();
+ const v=new THREE.Vector3();let fr=0;
  (function loop(){requestAnimationFrame(loop);
-  if(goal){cam.position.lerp(goal.p,.05);ctl.target.lerp(goal.t,.05);if(cam.position.distanceTo(goal.p)<.6)goal=null}
+  const now=performance.now(),dtf=Math.min(4,(now-(window.__lt||now))/16.7);window.__lt=now;
+  if(goal){const gk=1-Math.pow(.95,dtf||1);cam.position.lerp(goal.p,gk);ctl.target.lerp(goal.t,gk);if(cam.position.distanceTo(goal.p)<.6)goal=null}
   if(ride){const RN=rides.length;ride.u+=.0009*3/RN;const u=Math.min(RN-.001,ride.u),i=Math.floor(u),p=rides[i](u-i),u2=Math.min(RN-.001,u+.04),q=rides[Math.floor(u2)](u2-Math.floor(u2));const dv=new THREE.Vector3().subVectors(q,p).setY(0).normalize(),sd=new THREE.Vector3(dv.z,0,-dv.x);
    cam.position.copy(p).addScaledVector(dv,-6).addScaledVector(sd,4).add(new THREE.Vector3(0,3.5,0));cam.position.y=Math.max(cam.position.y,H(cam.position.x,cam.position.z)+2.5);cam.lookAt(q.x,q.y,q.z);
    if(ride.u>=RN-.01){ride=null;ctl.enabled=true;$('#bGla').onclick()}}
-  else ctl.update();
+  else{ctl.update();clampT();if(!goal){const gy=H(ctl.target.x,ctl.target.z);ctl.target.y+=(gy-ctl.target.y)*.12}const cy=H(cam.position.x,cam.position.z)+1.6;if(cam.position.y<cy)cam.position.y=cy}
+  if((fr++&3)===0)drawMM();
   if(!reduce){movers.forEach(c=>{c.t=(c.t+c.sp)%1;const p=c.at(c.t),p2=c.at(Math.min(1,c.t+.01));c.m.position.copy(p);c.m.position.y+=c.drop;c.m.rotation.y=Math.atan2(p2.x-p.x,p2.z-p.z)});
    cars.forEach(c=>{c.u+=c.s;if(c.u>1||c.u<0){c.s=-c.s;c.u=Math.max(0,Math.min(1,c.u))}const p=c.c3.getPointAt(c.u),t=c.c3.getTangentAt(c.u);c.m.position.set(p.x,p.y+.1,p.z);c.m.rotation.y=Math.atan2(t.x,t.z)});
    clouds.forEach(s=>{s.position.x+=.05;if(s.position.x>420)s.position.x=-420});
