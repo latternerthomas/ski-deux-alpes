@@ -38,7 +38,7 @@ nav.top a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;fo
 nav.top a:hover{background:var(--bg2);color:var(--ink)}
 </style>
 <nav class="top"><div class="in"><b>2 Alpes · 2027</b>
-<a href="#trajet">Trajet</a><a href="#transport">Bus ou train ?</a><a href="#station">Station 3D</a><a href="#logement">Logement</a><a href="#budget">Budget</a><a href="#forfait">Forfait &amp; skis</a><a href="#semaine">Semaine</a><a href="#infos">Infos</a></div></nav>
+<a href="#trajet">Trajet</a><a href="#transport">Bus ou train ?</a><a href="#station">Station 3D</a><a href="#logement">Logement</a><a href="#budget">Budget</a><a href="#forfait">Forfait &amp; skis</a><a href="#avant">À faire</a><a href="#jourj">Jour J</a><a href="#semaine">Semaine</a><a href="#infos">Infos</a></div></nav>
 
 <style>
 .hero{position:relative;color:#fff;background:#173540;overflow:hidden;min-height:min(88vh,760px);display:flex;align-items:flex-end}
@@ -146,6 +146,7 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 .ctrl2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .ctrl2 button{min-height:44px;border:1px solid #2c4b56;border-radius:12px;padding:0 14px;background:#16303a;color:#fff;font-weight:600;cursor:pointer}
 .ctrl2 button[aria-pressed=true]{background:#e7f1f5;color:#0f2229}.ctrl2 .hot{background:var(--red);border-color:var(--red)}.ctrl2 .sep{flex:1}
+.fpanel{margin-top:14px;background:#13282f;border:1px solid #23414b;border-radius:16px;padding:14px;display:grid;gap:10px}.fgrp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fl{font-size:13px;color:#9fb8c2;min-width:78px}.chip{min-height:40px;border:1px solid #2c4b56;border-radius:99px;padding:0 14px;background:#0f2229;color:#e7f1f5;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}.chip[aria-pressed=false]{opacity:.42;text-decoration:line-through}.chip.hot{background:var(--red);border-color:var(--red)}#psearch{flex:1 1 240px;min-height:42px;border-radius:12px;border:1px solid #2c4b56;background:#0b1a1f;color:#fff;padding:0 12px}.pinfo{margin:0;font-size:14px;color:#cfe1e8}.lbl.home{background:var(--red);border-color:#fff}
 .tip{position:absolute;display:none;pointer-events:none;background:#fff;color:#0f2229;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:260px;z-index:3}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;font-size:14px}.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#0f2229;font-weight:600}
@@ -157,6 +158,12 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 <p class="lead">Le vrai relief de la station, d'après les données d'altitude européennes (EU-DEM, maille de 25 m) : le village sur son plateau à 1 650 m, la vallée du Vénéon, le glacier jusqu'au Dôme de la Lauze. Par-dessus, les vraies données OpenStreetMap : chaque piste avec son nom et sa couleur, les remontées, les routes, les 1 465 bâtiments, les forêts et le glacier. Faites tourner la montagne à la souris ou au doigt, survolez une piste pour voir son nom et l'altitude, ou montez jusqu'au glacier dans la télécabine. Les données OpenStreetMap sont tenues par des bénévoles : l'ouverture et l'état des pistes se vérifient sur le plan officiel le jour même.</p><p class="small" id="pcount" style="color:#9fb8c2"></p>
 <div class="view" id="view"><div class="load" id="vload">Chargement de la montagne…</div><div class="tip" id="tip"></div></div>
 <div class="ctrl2" role="toolbar" aria-label="Vue 3D"><button id="bGen">Vue générale</button><button id="bVil">Village</button><button id="bGla">Glacier</button><button id="bPlan">Plan vu du ciel</button><button id="bRide" class="hot">Monter en télécabine</button><span class="sep"></span><button id="bAuto" aria-pressed="true">Tour auto</button><button id="bLbl" aria-pressed="true">Étiquettes</button><button id="bSnow" aria-pressed="false">Neige</button><button id="bEve" aria-pressed="false">Coucher de soleil</button></div>
+<div class="fpanel">
+ <div class="fgrp"><span class="fl">Pistes</span><button class="chip" data-f="v" aria-pressed="true"><i style="background:#1f9d55"></i>Vertes</button><button class="chip" data-f="b" aria-pressed="true"><i style="background:#2563eb"></i>Bleues</button><button class="chip" data-f="r" aria-pressed="true"><i style="background:#dc2626"></i>Rouges</button><button class="chip" data-f="n" aria-pressed="true"><i style="background:#111;outline:1px solid #777"></i>Noires</button><button class="chip" data-f="f" aria-pressed="true"><i style="background:#f59e0b"></i>Hors-piste</button><button class="chip" data-f="p" aria-pressed="true"><i style="background:#8b5cf6"></i>Snowpark</button></div>
+ <div class="fgrp"><span class="fl">Remontées</span><button class="chip" data-f="cab" aria-pressed="true">Télécabines</button><button class="chip" data-f="chair" aria-pressed="true">Télésièges</button><button class="chip" data-f="drag" aria-pressed="true">Téléskis</button><span class="fl" style="margin-left:10px">Décor</span><button class="chip" data-f="forest" aria-pressed="true">Forêts</button><button class="chip" data-f="bld" aria-pressed="true">Bâtiments</button></div>
+ <div class="fgrp"><span class="fl">Trouver</span><input id="psearch" list="plist" placeholder="Nom d'une piste : Diable, Côte Brune…" aria-label="Chercher une piste"><datalist id="plist"></datalist><button class="chip" id="pclear">Effacer</button><button class="chip hot" id="bHome">Notre logement</button></div>
+ <p class="pinfo" id="pinfo" aria-live="polite">Tape le nom d'une piste pour la voir surlignée en jaune et y voler.</p>
+</div>
 <div class="legend"><span><i style="background:#2ca35a"></i>Verte</span><span><i style="background:#2b6fe0"></i>Bleue</span><span><i style="background:#e03a2f"></i>Rouge</span><span><i style="background:#111;outline:1px solid #888"></i>Noire</span><span><i style="background:repeating-linear-gradient(90deg,#f59e0b 0 6px,transparent 6px 10px)"></i>Hors-piste balisé</span><span><i style="background:#8b5cf6"></i>Snowpark</span><span><i style="background:#2f4f44"></i>Forêt</span><span><i style="background:#ffd23f"></i>Télécabine, télésiège</span><span><i style="background:#c8a83a"></i>Téléski</span><span><i style="background:repeating-linear-gradient(90deg,#ffd23f 0 5px,transparent 5px 9px)"></i>Funiculaire souterrain</span><span><i style="background:#4a4f55"></i>Route</span></div>
 <div class="lifts">
 <div><b>Jandri Express</b><span>Télécabine du village vers 3 200 m, l'axe principal pour monter au glacier.</span></div>
@@ -230,6 +237,40 @@ nav.top a:hover{background:var(--bg2);color:var(--ink)}
 <div class="box"><h3>Location chez Skiset</h3><div class="p">dès 126 €</div><p class="mute" style="margin:0">Gamme Éco à 21 €/jour × 6 jours, tarif « à partir de » publié par Skiset.</p>
 <ul><li>Éco 21 € · Découverte 25 € · Sensation 28 € · Excellence 34 € · Premium 38 € par jour.</li><li>Jusqu'à −50 % en réservant en ligne par rapport au prix en magasin, selon Skiset.</li><li>7 magasins dans la station : prenez le plus proche du logement. Prix exact sur <a href="https://www.skiset.com/station-ski/les-deux-alpes" target="_blank" rel="noopener">skiset.com</a> en choisissant le 28/02/2027.</li></ul></div>
 </div></div></section>
+
+<style>
+.todo{display:grid;gap:10px}.td{display:grid;grid-template-columns:auto 7.5em minmax(0,1fr);gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.td input{width:24px;height:24px;accent-color:var(--red)}.td .dt{font:800 15px Archivo}.td.done{opacity:.55}.td.done b{text-decoration:line-through}.td .urg{color:var(--red);font-weight:700}.td span{display:block;font-size:14px;color:var(--mute)}
+.jj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.tl b{font:800 18px Archivo;white-space:nowrap}.tl span{display:block;color:var(--mute);font-size:14px}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.wd{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.wd b{display:block;font:800 15px Archivo}.wd .t{font:800 22px Archivo}.wd span{display:block;font-size:13px;color:var(--mute)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}.lk{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.lk b{display:block}.lk span{font-size:14px;color:var(--mute)}.lk:hover{border-color:var(--red)}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:800px){.jj{grid-template-columns:1fr}.td{grid-template-columns:auto 6em minmax(0,1fr)}}
+</style>
+<section class="band" id="avant"><div class="wrap">
+<h2>Avant de partir : ce qu'il reste à faire</h2>
+<p class="lead">Dans l'ordre des dates. Coche au fur et à mesure (les coches restent sur ton appareil). <span id="tdleft"></span></p>
+<div class="todo" id="todo"></div>
+</div></section>
+
+<section class="band" id="jourj" style="background:var(--bg2)"><div class="wrap">
+<h2>Le jour J : samedi 27 février</h2>
+<p class="lead">Le déroulé de la journée, la météo en direct sur place et tout ce qu'il faut avoir sous la main.</p>
+<div class="jj">
+<div><h3>La journée, heure par heure</h3><ol class="tl" id="tl"></ol></div>
+<div><h3>Météo aux 2 Alpes</h3><div class="tabs" id="wtabs"><button data-w="0" aria-pressed="true">Station 1 650 m</button><button data-w="1" aria-pressed="false">Glacier 3 200 m</button></div><div class="wx" id="wx"><p class="small">Chargement de la météo…</p></div><p class="small" id="wsrc">Prévisions Open-Meteo pour les 7 prochains jours : utile surtout la semaine du départ.</p>
+<h3 style="margin-top:24px">Numéros utiles</h3>
+<ul style="padding-left:18px;margin:0"><li><b>112</b> : urgences, partout en Europe, même sans réseau de ton opérateur</li><li><b>15</b> : SAMU</li><li><b>Office de tourisme</b> : <span class="nw">04 76 79 22 00</span>, 4 place des 2 Alpes, tous les jours 8 h 30 – 12 h 30 et 14 h – 18 h</li><li><b>Sur les pistes</b> : prévenir les pisteurs secouristes ou appeler le 112, en donnant le nom de la piste et le numéro du poteau le plus proche</li></ul>
+</div></div>
+<h3 style="margin-top:32px">À ouvrir le matin même</h3>
+<div class="cards3">
+<a class="lk" href="https://www.les2alpes.com/hiver/live/etat-des-pistes-en-live/" target="_blank" rel="noopener"><b>Pistes et remontées ouvertes</b><span>État en direct, office de tourisme</span></a>
+<a class="lk" href="https://www.les2alpes.com/hiver/live/webcams/" target="_blank" rel="noopener"><b>Webcams</b><span>Voir la neige et le ciel avant de monter</span></a>
+<a class="lk" href="https://www.les2alpes.com/winter/les-2-alpes-live/road-conditions/" target="_blank" rel="noopener"><b>Conditions de route</b><span>Montée D213, équipements obligatoires</span></a>
+<a class="lk" href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener"><b>Météo montagne et avalanches</b><span>Météo-France, bulletin du massif de l'Oisans</span></a>
+<a class="lk" href="https://www.skipass-2alpes.com/fr/tarifs" target="_blank" rel="noopener"><b>Forfaits</b><span>Billetterie officielle, 333 € les 6 jours</span></a>
+<a class="lk" href="https://www.skiset.com/station-ski/les-deux-alpes" target="_blank" rel="noopener"><b>Location de skis</b><span>Skiset, 7 magasins dans la station</span></a>
+</div>
+</div></section>
 
 <style>
 .days{display:grid;gap:10px}
@@ -346,8 +387,8 @@ function renderL(){
  $('#lg').innerHTML=LOG.slice(0,9).map((l,i)=>`<article class="card${i===sel?' sel':''}"><span class="tag">${i===sel?'Notre choix':esc(l.distance)}</span><h3>${esc(l.nom)}</h3><div class="pr">${eur(l.cout)}</div><span class="small">${eur(l.cout/2)} chacun · affiché ${eur(l.prix)}</span><ul><li>${esc(l.quartier)} · ${esc(l.surface)} m² · ${esc(l.distance)}</li><li>Ménage : ${l.menage==null?'en plus, prix sur la fiche':l.menage===0?'inclus':eur(l.menage)+' en plus'} · Draps : ${l.linge==='Oui'?'fournis':'non fournis'}</li><li>${esc(l.parking)}</li>${l.caution?`<li>Caution ${eur(l.caution)}</li>`:''}</ul><div class="acts"><button class="btn${i===sel?' on':''}" data-i="${i}">${i===sel?'Choisi':'Choisir'}</button><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Fiche officielle</a><a class="btn" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}" target="_blank" rel="noopener">Carte</a></div></article>`).join('');
  $('#iLog').innerHTML=LOG.map((l,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(l.nom)} · ${eur(l.cout)}</option>`).join('');
 }
-$('#lg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sel=+b.dataset.i;store.set('log',sel);SYNC.put('log',sel);renderL();calc()});
-$('#iLog').addEventListener('change',e=>{sel=+e.target.value;store.set('log',sel);SYNC.put('log',sel);renderL();calc()});
+$('#lg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sel=+b.dataset.i;store.set('log',sel);renderL();calc();updHome()});
+$('#iLog').addEventListener('change',e=>{sel=+e.target.value;store.set('log',sel);renderL();calc();updHome()});
 
 /* budget */
 function calc(){
@@ -365,6 +406,39 @@ const o=store.get('opt',null);if(o){if(o.tr&&TR.some(t=>t.id===o.tr))$('#iTr').v
 ['#iTr','#iGam','#iSoi','#iSb'].forEach(id=>$(id).addEventListener('input',()=>{calc();SYNC.put('opt',store.get('opt',{}))}));
 renderL();calc();
 
+
+/* à faire avant de partir */
+const TD=[['2026-12-18','Réserver le logement','Sur la centrale officielle, puis vérifier ménage, draps et caution sur la fiche.'],
+ ['2026-12-31','Choisir le transport','Voiture sans autoroute (≈ 86 €/pers.) ou par l’autoroute (≈ 144 €). En train ou en bus : réserver tôt, les prix montent.'],
+ ['2027-01-15','Acheter les forfaits 6 jours','En ligne sur skipass-2alpes.com, 333 € chacun, valables du 28/02 au 05/03.'],
+ ['2027-01-15','Réserver la location de skis','Sur skiset.com, 1er jour le 28/02 : le prix web est moins cher qu’en magasin.'],
+ ['2027-02-13','Préparer la voiture','Pneus hiver ou chaînes (obligatoires dans les Deux Alpes du 1er novembre au 31 mars), vidange du lave-glace, essence.'],
+ ['2027-02-20','Faire la liste de courses','Repas de la semaine : grosses courses dans la vallée, moins cher qu’en station.'],
+ ['2027-02-26','La veille','Plein d’essence, forfaits et réservations téléchargés sur le téléphone, papiers de la voiture, réveil vers 4 h 45.']];
+let tdk=store.get('todo',{});
+function renderTD(){const now=new Date();let left=0;$('#todo').innerHTML=TD.map((t,i)=>{const d=new Date(t[0]+'T12:00:00'),days=Math.ceil((d-now)/864e5),done=!!tdk[i];if(!done)left++;const when=d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ return `<label class="td${done?' done':''}"><input type="checkbox" data-t="${i}"${done?' checked':''}><span class="dt">${esc(when)}<span class="${!done&&days<=7?'urg':''}">${done?'fait':days<0?'en retard':days===0?'aujourd’hui':'dans '+days+' j'}</span></span><span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span></label>`}).join('');$('#tdleft').textContent=left?`Encore ${left} chose${left>1?'s':''} à faire.`:'Tout est prêt !'}
+$('#todo').addEventListener('change',e=>{const i=e.target.dataset.t;if(i==null)return;tdk[i]=e.target.checked;store.set('todo',tdk);renderTD()});renderTD();
+/* jour J */
+const TL=[['4 h 45','Réveil','Café, dernières affaires dans la voiture.'],['5 h 30','Départ de Blois','A85 puis A71 vers Clermont, ou les nationales si vous choisissez l’itinéraire sans péage.'],['8 h 30','Pause à Clermont-Ferrand','Péage de Clermont 25,50 € par l’autoroute. Café et plein si besoin.'],['10 h 30','Contournement de Lyon','Péages 16,30 € et 2,60 €. Le samedi, ça bouchonne : patience.'],['11 h 30','Grenoble','Péage de Voreppe 13,70 €, sortie 8 Vizille, direction Bourg-d’Oisans.'],['12 h 15','Courses à Bourg-d’Oisans','Grosses courses de la semaine, moins cher qu’en station.'],['13 h 30','Montée par la D213','Lacets jusqu’à 1 650 m : chaînes prêtes s’il neige.'],['16 h – 20 h','Remise des clés','Horaire exact sur la fiche du logement. Garer la voiture (parking des Glaciers 40 €/semaine si non inclus).'],['18 h','Récupérer les skis','Au magasin Skiset choisi, avec la réservation sur le téléphone, pour être prêts dimanche matin.'],['20 h','Pâtes bolognaise et dodo','Premier jour de ski demain : les forfaits marchent dès dimanche 28/02.']];
+$('#tl').innerHTML=TL.map(t=>`<li><b>${esc(t[0])}</b><div><strong>${esc(t[1])}</strong><span>${esc(t[2])}</span></div></li>`).join('');
+/* météo Open-Meteo */
+const WP=[[45.009,6.125,1650],[44.9995,6.212,3200]],WC={0:'Grand soleil',1:'Plutôt beau',2:'Éclaircies',3:'Couvert',45:'Brouillard',48:'Brouillard givrant',51:'Bruine',53:'Bruine',55:'Bruine',61:'Pluie',63:'Pluie',65:'Forte pluie',66:'Pluie verglaçante',67:'Pluie verglaçante',71:'Neige faible',73:'Neige',75:'Forte neige',77:'Grains de neige',80:'Averses',81:'Averses',82:'Fortes averses',85:'Averses de neige',86:'Fortes averses de neige',95:'Orage',96:'Orage',99:'Orage'};
+const wcache={};
+async function loadW(i){const el=$('#wx');if(wcache[i]){drawW(wcache[i]);return}
+ try{const[lat,lon,el2]=WP[i];const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&elevation=${el2}&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&timezone=Europe%2FParis&forecast_days=7`);if(!r.ok)throw 0;const d=await r.json();wcache[i]=d.daily;drawW(d.daily)}
+ catch(e){el.innerHTML='<p class="small">La météo en direct ne s’affiche pas ici. Ouvre le site depuis GitHub, ou consulte <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France montagne</a>.</p>'}}
+function drawW(d){$('#wx').innerHTML=d.time.map((t,k)=>{const day=new Date(t+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});const sn=d.snowfall_sum[k];return `<div class="wd"><b>${esc(day)}</b><span>${esc(WC[d.weather_code[k]]||'')}</span><div class="t">${Math.round(d.temperature_2m_max[k])}°</div><span>min ${Math.round(d.temperature_2m_min[k])}°</span><span>${sn>0?'+ '+String(Math.round(sn*10)/10).replace('.',',')+' cm de neige':'pas de neige'}</span><span>vent ${Math.round(d.wind_speed_10m_max[k])} km/h</span></div>`}).join('')}
+$('#wtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;$('#wtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadW(+b.dataset.w)});
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){loadW(0);o.disconnect()}}).observe($('#jourj'));
+/* filtres 3D */
+function updHome(){const l=LOG[sel];if(!l)return;if(window.ski3d)window.ski3d.setHome(l.lat,l.lon,l.nom);else window.__pendingHome=[l.lat,l.lon,l.nom]}
+window.__onSki3d=()=>{const PN={v:'verte',b:'bleue',r:'rouge',n:'noire',f:'hors-piste',p:'snowpark',c:'liaison'};$('#plist').innerHTML=window.ski3d.names.map(([n,d])=>`<option value="${esc(n)}">${esc(PN[d]||'')}</option>`).join('');updHome()};
+document.querySelector('.fpanel').addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(!b||!window.ski3d)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));window.ski3d.filter(b.dataset.f,on)});
+const PNm={v:'verte',b:'bleue',r:'rouge',n:'noire',f:'hors-piste balisé',p:'snowpark',c:'liaison'};
+$('#psearch').addEventListener('change',e=>{if(!window.ski3d)return;const n=e.target.value.trim();const hit=window.ski3d.names.find(x=>x[0].toLowerCase()===n.toLowerCase());if(!hit){$('#pinfo').textContent='Aucune piste à ce nom : choisis-en une dans la liste.';return}const r=window.ski3d.focus(hit[0]);if(r)$('#pinfo').textContent=`${hit[0]} : ${r.d==='f'||r.d==='p'?'':'piste '}${PNm[r.d]}, de ${r.top.toLocaleString('fr-FR')} à ${r.bot.toLocaleString('fr-FR')} m, ≈ ${(r.len/1000).toFixed(1).replace('.',',')} km de tracé. Surlignée en jaune.`});
+$('#pclear').addEventListener('click',()=>{$('#psearch').value='';if(window.ski3d)window.ski3d.clear();$('#pinfo').textContent='Tape le nom d’une piste pour la voir surlignée en jaune et y voler.'});
+$('#bHome').addEventListener('click',()=>{if(window.ski3d)window.ski3d.goHome()});
 /* semaine */
 const D=[['Sam','27/02','Route Blois → Deux Alpes, courses dans la vallée, clés et skis à récupérer','Pâtes bolognaise'],['Dim','28/02','Premier jour : découverte du domaine, pistes faciles le matin','Chili con carne'],['Lun','01/03','Montée au glacier à 3 600 m si le ciel est dégagé','Raclette'],['Mar','02/03','Ski, puis après-ski · SOIRÉE 1','Poulet curry',1],['Mer','03/03','Journée tranquille, snowpark','Burgers maison'],['Jeu','04/03','Option : un des 2 jours offerts à l’Alpe d’Huez · SOIRÉE 2','Tartiflette',1],['Ven','05/03','Dernier jour de ski, skis rendus avant la fermeture, valises','Restes ou pizzas'],['Sam','06/03','Ménage, état des lieux, clés avant 10 h, retour à Blois','–']];
 $('#days').innerHTML=D.map(d=>`<div class="day${d[4]?' party':''}"><div class="d">${d[0]} ${d[1]}<small>${d[0]==='Sam'?'route':'jour de ski'}</small></div><div class="ev">${esc(d[2])}</div><div class="din">Dîner : ${esc(d[3])}</div></div>`).join('');
@@ -432,14 +506,17 @@ function init3D(){
  O.forest.forEach(p=>fillPoly(p,forestPat));
  O.cliff.forEach(p=>stroke(p,2.4,'rgba(70,66,62,.55)'));
  const PCOL={v:'#1f9d55',b:'#2563eb',r:'#dc2626',n:'#111111',f:'#f59e0b',p:'#8b5cf6',c:'#94a3b8'},PNAME={v:'verte',b:'bleue',r:'rouge',n:'noire',f:'hors-piste balisé (freeride)',p:'snowpark',c:'liaison'};
- O.parea.forEach(([d,,p])=>{fillPoly(p,'rgba(255,255,255,.8)');path(p,true);cx.lineWidth=2;cx.strokeStyle=PCOL[d]+'99';cx.stroke()});
- const pistes=O.piste;
- pistes.forEach(([d,,p])=>{if(d!=='f'&&d!=='c')stroke(p,20,'rgba(255,255,255,.97)')});
- pistes.forEach(([d,,p])=>{if(d==='f')stroke(p,3,PCOL.f,[10,8]);else if(d==='c')stroke(p,3,PCOL.c,[6,6]);else stroke(p,6.5,PCOL[d])});
- const RW=[2.6,3.8,5.2,7];
- O.road.forEach(([c,,,p])=>stroke(p,RW[c]+2,'rgba(250,250,250,.95)'));O.road.forEach(([c,,,p])=>stroke(p,RW[c],c>=2?'#4b5058':'#6a7078'));
- O.bld.forEach(([,p])=>{fillPoly(p,'#8c8279')});
- const tex=new THREE.CanvasTexture(cv);
+ const pistes=O.piste;const baseCv=document.createElement('canvas');baseCv.width=CW;baseCv.height=CH;baseCv.getContext('2d').drawImage(cv,0,0);
+ const RW=[2.6,3.8,5.2,7];const F={v:1,b:1,r:1,n:1,f:1,p:1,c:1,cab:1,chair:1,drag:1,forest:1,bld:1};let HL='';
+ const paint=()=>{cx.drawImage(baseCv,0,0);
+  O.parea.forEach(([d,,p])=>{if(!F[d])return;fillPoly(p,'rgba(255,255,255,.8)');path(p,true);cx.lineWidth=2;cx.strokeStyle=PCOL[d]+'99';cx.stroke()});
+  pistes.forEach(([d,,p])=>{if(F[d]&&d!=='f'&&d!=='c')stroke(p,20,'rgba(255,255,255,.97)')});
+  if(HL)pistes.forEach(([d,n,p])=>{if(n===HL)stroke(p,34,'rgba(250,204,21,.95)')});
+  pistes.forEach(([d,n,p])=>{if(!F[d]&&n!==HL)return;if(d==='f')stroke(p,3,PCOL.f,[10,8]);else if(d==='c')stroke(p,3,PCOL.c,[6,6]);else stroke(p,n===HL?9:6.5,PCOL[d])});
+  O.road.forEach(([c,,,p])=>stroke(p,RW[c]+2,'rgba(250,250,250,.95)'));O.road.forEach(([c,,,p])=>stroke(p,RW[c],c>=2?'#4b5058':'#6a7078'));
+  O.bld.forEach(([,p])=>{fillPoly(p,'#8c8279')});if(window.__tex)window.__tex.needsUpdate=true};
+ paint();let pT=0;const repaint=()=>{clearTimeout(pT);pT=setTimeout(paint,40)};
+ const tex=new THREE.CanvasTexture(cv);window.__tex=tex;
  /* ---------- rendu ---------- */
  const W=()=>view.clientWidth,Hh=()=>view.clientHeight;
  const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setSize(W(),Hh());ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;view.prepend(ren.domElement);
@@ -470,30 +547,31 @@ function init3D(){
    for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];pos.push(a[0],yb,a[1],b[0],yb,b[1],b[0],ytop,b[1],a[0],ytop,a[1]);for(let k=0;k<4;k++)col.push(...wc);idx.push(vi,vi+2,vi+1,vi,vi+3,vi+2);vi+=4}
    const tri=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);const r0=vi;pts.forEach(q=>{pos.push(q[0],ytop,q[1]);col.push(...roofC)});tri.forEach(t=>idx.push(r0+t[0],r0+t[2],r0+t[1]));vi+=pts.length});
   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));bg.setIndex(idx);bg.computeVertexNormals();
-  const bm=new THREE.Mesh(bg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));bm.castShadow=bm.receiveShadow=true;sc.add(bm)}
+  const bm=new THREE.Mesh(bg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));bm.castShadow=bm.receiveShadow=true;sc.add(bm);window.__bm=bm}
  /* ---------- forêts en 3D (dans les vraies zones de forêt) ---------- */
  {const MW=1024,MH=Math.round(MW*ZD/WW),mc=document.createElement('canvas');mc.width=MW;mc.height=MH;const q=mc.getContext('2d'),k=MW/WW;
   const mp=(pts)=>{q.beginPath();pts.forEach((p,i)=>{const a=(p[0]-W0)*k,b=(p[1]-Z0)*k;i?q.lineTo(a,b):q.moveTo(a,b)})};
   q.fillStyle='#000';O.forest.forEach(p=>{mp(p);q.closePath();q.fill()});q.globalCompositeOperation='destination-out';q.lineWidth=3;q.lineCap='round';pistes.forEach(([,,p])=>{mp(p);q.stroke()});O.road.forEach(([,,,p])=>{mp(p);q.stroke()});O.bld.forEach(([,p])=>{mp(p);q.closePath();q.fill()});
   const md=q.getImageData(0,0,MW,MH).data;const NT=9000,o=new THREE.Object3D(),tI=new THREE.InstancedMesh(new THREE.ConeGeometry(.42,1.7,6),new THREE.MeshLambertMaterial({color:0x22433a}),NT),sI=new THREE.InstancedMesh(new THREE.ConeGeometry(.22,.6,6),new THREE.MeshLambertMaterial({color:0xf2f6f8}),NT);tI.castShadow=true;let ti=0;
   for(let n=0;n<120000&&ti<NT;n++){const x=W0+Math.random()*WW,z=Z0+Math.random()*ZD,a=Math.floor((x-W0)*k),b=Math.floor((z-Z0)*k);if(md[(b*MW+a)*4+3]<128)continue;const s=.7+Math.random()*.6,y=H(x,z);o.position.set(x,y+.85*s,z);o.scale.set(s,s,s);o.updateMatrix();tI.setMatrixAt(ti,o.matrix);o.position.set(x,y+1.5*s,z);o.updateMatrix();sI.setMatrixAt(ti,o.matrix);ti++}
-  tI.count=sI.count=ti;sc.add(tI,sI)}
+  tI.count=sI.count=ti;sc.add(tI,sI);window.__trees=[tI,sI]}
  /* ---------- remontées réelles ---------- */
  const towM=new THREE.MeshLambertMaterial({color:0x2b2f33}),stM=new THREE.MeshLambertMaterial({color:0x5b6670}),wM=new THREE.MeshLambertMaterial({color:0xffffff});
  const cabG=new THREE.BoxGeometry(.75,.7,.75),cabM=new THREE.MeshLambertMaterial({color:0xff3b2f}),chG=new THREE.BoxGeometry(1.1,.12,.45),chM=new THREE.MeshLambertMaterial({color:0x222831}),tbG=new THREE.BoxGeometry(.6,.08,.08);
  const LT={gondola:'Télécabine',mixed_lift:'Télémixte',chair_lift:'Télésiège','t-bar':'Téléski','platter':'Téléski',drag_lift:'Téléski',magic_carpet:'Tapis roulant',funicular:'Funiculaire souterrain',cable_car:'Téléphérique'};
  const movers=[],liftLines=[],LB=[],byName={};
- O.lift.forEach(([kind,name,p0])=>{if(p0.length<2)return;let p=p0;if(H(...p[0])>H(...p[p.length-1]))p=p.slice().reverse();
+ const LG=[];
+ O.lift.forEach(([kind,name,p0])=>{if(p0.length<2)return;const cat=['t-bar','platter','drag_lift','magic_carpet'].includes(kind)?'drag':kind==='chair_lift'?'chair':'cab';const G=new THREE.Group();G.userData.cat=cat;sc.add(G);LG.push(G);let p=p0;if(H(...p[0])>H(...p[p.length-1]))p=p.slice().reverse();
   const drag=['t-bar','platter','drag_lift','magic_carpet'].includes(kind),funi=kind==='funicular',off=drag?.7:funi?.25:1.5;
   const V=p.map(q=>new THREE.Vector3(q[0],H(q[0],q[1])+off,q[1]));const segL=[0];for(let i=1;i<V.length;i++)segL.push(segL[i-1]+V[i].distanceTo(V[i-1]));const tot=segL[segL.length-1];if(tot<1)return;
   const at=t=>{const d=t*tot;let i=1;while(i<V.length-1&&segL[i]<d)i++;const f=(d-segL[i-1])/Math.max(1e-6,segL[i]-segL[i-1]);const r=V[i-1].clone().lerp(V[i],f);if(!drag&&!funi){r.y-=Math.sin(Math.PI*f)*(segL[i]-segL[i-1])*.012;r.y=Math.max(r.y,H(r.x,r.z)+.8)}return r};
   const pts=[];const ns=Math.max(20,Math.round(tot*1.5));for(let i=0;i<=ns;i++)pts.push(at(i/ns));
   const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),funi?new THREE.LineDashedMaterial({color:0xffd23f,dashSize:.8,gapSize:.6}):new THREE.LineBasicMaterial({color:drag?0xc8a83a:0xffd23f}));if(funi)ln.computeLineDistances();
-  const a0=Math.round(M(H(...p[0]))),b0=Math.round(M(H(...p[p.length-1])));ln.userData={tip:`${LT[kind]||'Remontée'}${name?' · '+name:''} · ${a0.toLocaleString('fr-FR')} → ${b0.toLocaleString('fr-FR')} m · ${(tot*U/1000).toFixed(1).replace('.',',')} km`};sc.add(ln);liftLines.push(ln);
-  if(!funi){for(let i=1;i<V.length-1;i++){const gy=H(V[i].x,V[i].z),h=V[i].y-gy+.15;const tw=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,h,6),towM);tw.position.set(V[i].x,gy+h/2,V[i].z);tw.castShadow=true;sc.add(tw);if(!drag){const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),towM);arm.position.set(V[i].x,V[i].y+.1,V[i].z);arm.lookAt(V[i+1].x,V[i].y+.1,V[i+1].z);arm.rotateY(Math.PI/2);sc.add(arm)}}
-   if(!drag)[[V[0],V[1]],[V[V.length-1],V[V.length-2]]].forEach(([A,B])=>{const s=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.1,1.4),stM);s.position.set(A.x,H(A.x,A.z)+.45,A.z);s.lookAt(B.x,s.position.y,B.z);s.castShadow=true;sc.add(s);const r=new THREE.Mesh(new THREE.BoxGeometry(2.1,.22,1.7),wM);r.position.copy(s.position);r.position.y+=.62;r.rotation.copy(s.rotation);sc.add(r)})}
+  const a0=Math.round(M(H(...p[0]))),b0=Math.round(M(H(...p[p.length-1])));ln.userData={tip:`${LT[kind]||'Remontée'}${name?' · '+name:''} · ${a0.toLocaleString('fr-FR')} → ${b0.toLocaleString('fr-FR')} m · ${(tot*U/1000).toFixed(1).replace('.',',')} km`};G.add(ln);liftLines.push(ln);
+  if(!funi){for(let i=1;i<V.length-1;i++){const gy=H(V[i].x,V[i].z),h=V[i].y-gy+.15;const tw=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,h,6),towM);tw.position.set(V[i].x,gy+h/2,V[i].z);tw.castShadow=true;G.add(tw);if(!drag){const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),towM);arm.position.set(V[i].x,V[i].y+.1,V[i].z);arm.lookAt(V[i+1].x,V[i].y+.1,V[i+1].z);arm.rotateY(Math.PI/2);G.add(arm)}}
+   if(!drag)[[V[0],V[1]],[V[V.length-1],V[V.length-2]]].forEach(([A,B])=>{const s=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.1,1.4),stM);s.position.set(A.x,H(A.x,A.z)+.45,A.z);s.lookAt(B.x,s.position.y,B.z);s.castShadow=true;G.add(s);const r=new THREE.Mesh(new THREE.BoxGeometry(2.1,.22,1.7),wM);r.position.copy(s.position);r.position.y+=.62;r.rotation.copy(s.rotation);G.add(r)})}
   const n=funi?2:kind==='magic_carpet'?0:Math.max(3,Math.round(tot/(drag?3:2.6)));
-  for(let i=0;i<n;i++){const isC=kind==='gondola'||funi||(kind==='mixed_lift'&&i%3===0);const m=new THREE.Mesh(isC?cabG:drag?tbG:chG,isC?cabM:drag?towM:chM);m.castShadow=true;sc.add(m);movers.push({m,at,t:i/n,sp:(funi?.0016:.022)/Math.max(1,tot),drop:drag?-.45:funi?.2:-.5})}
+  for(let i=0;i<n;i++){const isC=kind==='gondola'||funi||(kind==='mixed_lift'&&i%3===0);const m=new THREE.Mesh(isC?cabG:drag?tbG:chG,isC?cabM:drag?towM:chM);m.castShadow=true;G.add(m);movers.push({m,at,t:i/n,sp:(funi?.0016:.022)/Math.max(1,tot),drop:drag?-.45:funi?.2:-.5})}
   byName[name]={at,p,tot};
   if(['gondola','funicular','mixed_lift'].includes(kind)&&name)LB.push([name,`${(LT[kind]||'').toLowerCase()} · ${a0.toLocaleString('fr-FR')} → ${b0.toLocaleString('fr-FR')} m`,at(.5).add(new THREE.Vector3(0,1.8,0)),1])});
  const rides=['Jandri I','Jandri II','Dôme Express'].map(n=>byName[n]).filter(Boolean).map(r=>r.at);
@@ -515,6 +593,18 @@ function init3D(){
  const els=LB.map(l=>{const d=document.createElement('div');d.className='lbl';d.innerHTML=`${esc(l[0])}<small>${esc(l[1])}</small>`;view.appendChild(d);return d});
  /* ---------- compteur de pistes ---------- */
  {const cnt={};O.piste.forEach(([d,n])=>{if(n)(cnt[d]=cnt[d]||new Set).add(n)});const el=$('#pcount');if(el)el.textContent=`D'après OpenStreetMap : ${['v','b','r','n'].map(d=>`${cnt[d]?cnt[d].size:0} ${PNAME[d]}s`).join(', ')}, plus le hors-piste balisé et le snowpark, et ${O.lift.length} remontées.`}
+ /* ---------- filtres, recherche de piste, logement ---------- */
+ const byN={};O.piste.forEach(([d,n,p])=>{if(!n)return;(byN[n]=byN[n]||{d,segs:[]}).segs.push(p)});
+ const pInfo=n=>{const r=byN[n];if(!r)return null;let len=0,top=-1e9,bot=1e9,sx=0,sz=0,k=0;r.segs.forEach(p=>{for(let i=0;i<p.length;i++){const m=altM(p[i][0],p[i][1]);top=Math.max(top,m);bot=Math.min(bot,m);sx+=p[i][0];sz+=p[i][1];k++;if(i)len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])*U}});return{d:r.d,top:Math.round(top),bot:Math.round(bot),len,cx:sx/k,cz:sz/k}};
+ let home=null;const homeM=new THREE.Group();{const pin=new THREE.Mesh(new THREE.ConeGeometry(.9,2.6,16),new THREE.MeshLambertMaterial({color:0xff3b2f,emissive:0x661010}));pin.rotation.x=Math.PI;pin.position.y=1.3;const ball=new THREE.Mesh(new THREE.SphereGeometry(1.05,20,14),new THREE.MeshLambertMaterial({color:0xff3b2f,emissive:0x661010}));ball.position.y=3;homeM.add(pin,ball);homeM.visible=false;sc.add(homeM)}
+ const homeLbl=document.createElement('div');homeLbl.className='lbl home';homeLbl.style.display='none';view.appendChild(homeLbl);
+ window.ski3d={
+  setHome(lat,lon,name){const x=wx(lon),z=wz(lat);if(x<W0||x>W1||z<Z0||z>Z1)return;homeM.position.set(x,H(x,z),z);homeM.visible=true;home=new THREE.Vector3(x,H(x,z)+5,z);homeLbl.innerHTML=`Notre logement<small>${esc(name)}</small>`},
+  filter(k,on){F[k]=on?1:0;if(['cab','chair','drag'].includes(k))LG.forEach(g=>{if(g.userData.cat===k)g.visible=!!on});else if(k==='forest'){(window.__trees||[]).forEach(t=>t.visible=!!on)}else if(k==='bld'){if(window.__bm)window.__bm.visible=!!on}else repaint()},
+  focus(n){const r=pInfo(n);if(!r)return null;HL=n;repaint();const y=H(r.cx,r.cz);fly([r.cx+38,y+34,r.cz-48],[r.cx,y,r.cz]);return r},
+  clear(){HL='';repaint()},goHome(){if(home)fly([home.x+26,home.y+18,home.z-32],[home.x,home.y-4,home.z])},
+  names:Object.keys(byN).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>[n,byN[n].d])};
+ if(window.__pendingHome)window.ski3d.setHome(...window.__pendingHome);if(window.__onSki3d)window.__onSki3d();
  /* ---------- contrôles ---------- */
  const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(-10,32,-20);ctl.enableDamping=true;ctl.maxPolarAngle=1.42;ctl.minDistance=4;ctl.maxDistance=900;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.35;
  const tg2=(id,on)=>$(id).setAttribute('aria-pressed',String(on));tg2('#bAuto',ctl.autoRotate);
@@ -532,10 +622,10 @@ function init3D(){
  const segD=(px,pz,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;let t=l?((px-a[0])*dx+(pz-a[1])*dz)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz)};
  const tip=$('#tip'),ray=new THREE.Raycaster();ray.params.Line.threshold=.8;const mouse=new THREE.Vector2();let lastT=0;
  ren.domElement.addEventListener('pointermove',e=>{const now=performance.now();if(now-lastT<70)return;lastT=now;const r=ren.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
-  let txt='';const hl=ray.intersectObjects(liftLines,false)[0],ht=ray.intersectObject(terrain,false)[0];
+  let txt='';const hl=ray.intersectObjects(liftLines.filter(l=>l.parent.visible),false)[0],ht=ray.intersectObject(terrain,false)[0];
   if(hl&&(!ht||hl.distance<ht.distance+2))txt=hl.object.userData.tip;
   else if(ht){const x=ht.point.x,z=ht.point.z,m=Math.round(altM(x,z)/10)*10;let best=-1,bd=1.1;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const s=grid.get((Math.floor(x/CELL)+a)+','+(Math.floor(z/CELL)+b));if(s)s.forEach(i=>{const q=O.piste[i][2];for(let j=1;j<q.length;j++){const d=segD(x,z,q[j-1],q[j]);if(d<bd){bd=d;best=i}}})}
-   if(best>=0){const[d,n,q]=O.piste[best];const t=Math.round(altM(...q[0])),bt=Math.round(altM(...q[q.length-1]));txt=`${d==='f'||d==='p'||d==='c'?'':'Piste '}${PNAME[d]}${n?' · '+n:''} · ${Math.max(t,bt).toLocaleString('fr-FR')} → ${Math.min(t,bt).toLocaleString('fr-FR')} m`}else txt=`Altitude ≈ ${m.toLocaleString('fr-FR')} m`}
+   if(best>=0&&!F[O.piste[best][0]])best=-1;if(best>=0){const[d,n,q]=O.piste[best];const t=Math.round(altM(...q[0])),bt=Math.round(altM(...q[q.length-1]));txt=`${d==='f'||d==='p'||d==='c'?'':'Piste '}${PNAME[d]}${n?' · '+n:''} · ${Math.max(t,bt).toLocaleString('fr-FR')} → ${Math.min(t,bt).toLocaleString('fr-FR')} m`}else txt=`Altitude ≈ ${m.toLocaleString('fr-FR')} m`}
   if(txt){tip.textContent=txt;tip.style.display='block';tip.style.left=Math.min(r.width-270,e.clientX-r.left+14)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}else tip.style.display='none'});
  ren.domElement.addEventListener('pointerleave',()=>{tip.style.display='none'});
  const ro=new ResizeObserver(()=>{ren.setSize(W(),Hh());cam.aspect=W()/Hh();cam.updateProjectionMatrix()});ro.observe(view);
@@ -553,7 +643,8 @@ function init3D(){
    if(snow.visible){const a=sg.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=.15;if(a[i]<0)a[i]=110}sg.attributes.position.needsUpdate=true}}
   ren.render(sc,cam);
   if(lblOn&&!ride){const w=W(),h=Hh(),placed=[];LB.forEach((l,i)=>{v.copy(l[2]).project(cam);const e=els[i];const far=l[3]&&cam.position.distanceTo(l[2])>240;const sx=(v.x+1)/2*w,sy=(1-v.y)/2*h;if(far||v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05||placed.some(q=>Math.abs(q[0]-sx)<170&&Math.abs(q[1]-sy)<44)){e.style.display='none';return}placed.push([sx,sy]);e.style.display='';e.style.left=sx+'px';e.style.top=sy+'px'})}
-  else if(ride)els.forEach(e=>e.style.display='none')})();
+  else if(ride)els.forEach(e=>e.style.display='none');
+  if(home&&homeM.visible&&!ride){v.copy(home).project(cam);if(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05){homeLbl.style.display='';homeLbl.style.left=((v.x+1)/2*W())+'px';homeLbl.style.top=((1-v.y)/2*Hh())+'px'}else homeLbl.style.display='none'}else homeLbl.style.display='none'})();
 }
 }
 </script>
