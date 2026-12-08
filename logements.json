@@ -1,0 +1,84 @@
+{
+ "maj": "2026-12-08T16:55Z",
+ "vus": 20,
+ "pages": 1,
+ "liste": [
+  {
+   "id": "G-5659754-5660452",
+   "nom": "LE PLUTON N°B57 Apartment 2 people",
+   "url": "https://booking.les2alpes.com/le-pluton-nb57-apartment-2-people-les-2-alpes.html",
+   "lat": 45.00736,
+   "lon": 6.12081,
+   "acces": "50 -300m to the slopes",
+   "dmax": 300,
+   "surface": 20.0,
+   "prix": 570.0
+  },
+  {
+   "id": "G-5659794-5660500",
+   "nom": "L'ARC EN CIEL N°1308 Apartment 3 people",
+   "url": "https://booking.les2alpes.com/l-arc-en-ciel-n1308-apartment-3-people-les-2-alpes.html",
+   "lat": 45.02223,
+   "lon": 6.12694,
+   "acces": "50 -300m to the slopes",
+   "dmax": 300,
+   "surface": 24.0,
+   "prix": 740.0
+  },
+  {
+   "id": "G-5659768-5660467",
+   "nom": "L'ALPHERATZ N°F20 Apartment 2 people",
+   "url": "https://booking.les2alpes.com/l-alpheratz-nf20-apartment-2-people-les-2-alpes.html",
+   "lat": 45.00509,
+   "lon": 6.11836,
+   "acces": "50 -300m to the slopes",
+   "dmax": 300,
+   "surface": 20.0,
+   "prix": 750.0
+  },
+  {
+   "id": "G-5834094-6132960",
+   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°L2 Apartment 3 people",
+   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nl2-apartment-3-people-les-2-alpes.html",
+   "lat": 45.01822,
+   "lon": 6.12716,
+   "acces": "ski-in (-50 m)",
+   "dmax": 50,
+   "surface": 18.0,
+   "prix": 770.0
+  },
+  {
+   "id": "G-5834094-6395741",
+   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°J4 Apartment 3 people",
+   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nj4-apartment-3-people-les-2-alpes.html",
+   "lat": 45.01739,
+   "lon": 6.1299,
+   "acces": "ski-in (-50 m)",
+   "dmax": 50,
+   "surface": 18.0,
+   "prix": 770.0
+  },
+  {
+   "id": "G-5678984-PLEI_3313",
+   "nom": "LE PLEIN SUD C N°3313 Appartement 2 personnes",
+   "url": "https://booking.les2alpes.com/le-plein-sud-c-n3313-appartement-2-personnes-les-2-alpes.html",
+   "lat": 45.01038,
+   "lon": 6.12451,
+   "acces": "ski-in (-50 m)",
+   "dmax": 50,
+   "surface": 13.0,
+   "prix": 861.0
+  },
+  {
+   "id": "G-5993896-5993895",
+   "nom": "L'ALPHERATZ N°G74 Apartment 4 people",
+   "url": "https://booking.les2alpes.com/l-alpheratz-ng74-apartment-4-people-les-2-alpes.html",
+   "lat": 45.00515,
+   "lon": 6.11838,
+   "acces": "50 -300m to the slopes",
+   "dmax": 300,
+   "surface": 18.5,
+   "prix": 900.0
+  }
+ ]
+}
