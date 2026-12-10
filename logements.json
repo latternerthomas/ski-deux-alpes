@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-09T19:09Z",
- "vus": 182,
+ "maj": "2026-12-10T21:02Z",
+ "vus": 181,
  "pages": 10,
  "complet": true,
  "liste": [
@@ -38,22 +38,22 @@
    "prix": 750.0
   },
   {
-   "id": "G-5834094-6132960",
-   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°L2 Apartment 3 people",
-   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nl2-apartment-3-people-les-2-alpes.html",
-   "lat": 45.01822,
-   "lon": 6.12716,
+   "id": "G-5834094-6395741",
+   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°J4 Apartment 3 people",
+   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nj4-apartment-3-people-les-2-alpes.html",
+   "lat": 45.01739,
+   "lon": 6.1299,
    "acces": "ski-in (-50 m)",
    "dmax": 50,
    "surface": 18.0,
    "prix": 770.0
   },
   {
-   "id": "G-5834094-6395741",
-   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°J4 Apartment 3 people",
-   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nj4-apartment-3-people-les-2-alpes.html",
-   "lat": 45.01739,
-   "lon": 6.1299,
+   "id": "G-5834094-6132960",
+   "nom": "LA MEIJE 5 ANSLOBOYS MONTAGNE N°L2 Apartment 3 people",
+   "url": "https://booking.les2alpes.com/la-meije-5-ansloboys-montagne-nl2-apartment-3-people-les-2-alpes.html",
+   "lat": 45.01822,
+   "lon": 6.12716,
    "acces": "ski-in (-50 m)",
    "dmax": 50,
    "surface": 18.0,
