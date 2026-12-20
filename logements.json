@@ -1,8 +1,9 @@
 {
- "maj": "2026-12-20T10:57Z",
+ "maj": "2026-12-20T15:26Z",
  "vus": 168,
  "pages": 9,
  "complet": true,
+ "prix_max": 900,
  "liste": [
   {
    "id": "G-5659754-5660452",
@@ -13,7 +14,38 @@
    "acces": "50 -300m to the slopes",
    "dmax": 300,
    "surface": 20.0,
-   "prix": 570.0
+   "prix": 570.0,
+   "lits": [
+    "1 sofa bed(s) (140x190 cm)",
+    "2 bunk beds"
+   ],
+   "cuisine": [
+    "Fridge",
+    "Ceramics hobs",
+    "Small oven",
+    "Microwaves",
+    "Dish washer"
+   ],
+   "draps_fournis": false,
+   "draps_info": "Bed linen not provided Bed linen rental possible with the owner / contact on spot (€) : 15€/simple ; 20€/double Towels rental possible on request 7,5€/pers ; 5€/tapis de bain",
+   "menage": 60.0,
+   "menage_oblig": false,
+   "menage_inclus": false,
+   "caution": 250,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "Studio Studio + cabin(s)",
+   "etage": "Floor n° 2 Building with lift",
+   "parking": [
+    "Outdoor parking (limited spaces)",
+    "Paid carpark on public roads"
+   ],
+   "a_savoir": [
+    "400 m from the ski school meeting",
+    "100 m from the shops",
+    "850 m. from the kindergarten",
+    "100 m from the skibus",
+    "150 m from the bus stop coming from Grenoble"
+   ]
   },
   {
    "id": "G-5659794-5660500",
@@ -24,7 +56,38 @@
    "acces": "50 -300m to the slopes",
    "dmax": 300,
    "surface": 24.0,
-   "prix": 740.0
+   "prix": 740.0,
+   "lits": [
+    "1 clic clac sofa bed for 2 people (140 x 190 cm)",
+    "1 double bed",
+    "1 double bed(s) (140 x 200 cm)"
+   ],
+   "cuisine": [
+    "Fridge",
+    "Hobs",
+    "Small oven",
+    "Microwaves",
+    "Fondue set"
+   ],
+   "draps_fournis": false,
+   "draps_info": "Bed linen not provided Bed linen rental possible with the owner / contact on spot (€) :",
+   "menage": null,
+   "menage_oblig": false,
+   "menage_inclus": false,
+   "caution": 300,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "2 rooms 2 rooms + cabin(s)",
+   "etage": "Floor n° -1 Building witouth lift",
+   "parking": [
+    "Outdoor parking (limited spaces)"
+   ],
+   "a_savoir": [
+    "900 m from the ski school meeting",
+    "500 m from the shops",
+    "900 m. from the kindergarten",
+    "10 m from the skibus",
+    "500 m from the bus stop coming from Grenoble"
+   ]
   },
   {
    "id": "G-5659768-5660467",
@@ -35,7 +98,39 @@
    "acces": "50 -300m to the slopes",
    "dmax": 300,
    "surface": 20.0,
-   "prix": 750.0
+   "prix": 750.0,
+   "lits": [
+    "sofabed 2 people with quickly system (140x 200 cm)",
+    "2 bunk beds"
+   ],
+   "cuisine": [
+    "Fridge",
+    "Freezer compartment 4*",
+    "Ceramics hobs",
+    "Multifunction oven",
+    "Dish washer",
+    "Fondue set",
+    "Raclette set"
+   ],
+   "draps_fournis": false,
+   "draps_info": "Bed linen not provided Bed linen rental possible with the owner / contact on spot (€) : 15€/lit simple ; 20€/lit double Towels rental possible on request 10€/personne",
+   "menage": null,
+   "menage_oblig": false,
+   "menage_inclus": false,
+   "caution": 300,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "Studio Studio + cabin(s)",
+   "etage": "Floor n° 4 Building with lift",
+   "parking": [
+    "Covered car park included privé"
+   ],
+   "a_savoir": [
+    "800 m from the ski school meeting",
+    "500 m from the shops",
+    "1200 m. from the kindergarten",
+    "10 m from the skibus",
+    "500 m from the bus stop coming from Grenoble"
+   ]
   },
   {
    "id": "G-5678984-PLEI_3313",
@@ -46,7 +141,27 @@
    "acces": "ski-in (-50 m)",
    "dmax": 50,
    "surface": 13.0,
-   "prix": 861.0
+   "prix": 861.0,
+   "lits": [
+    "sofabed(s) for 2 people"
+   ],
+   "cuisine": [],
+   "draps_fournis": false,
+   "draps_info": "Bed linen not provided et serviettes non inclus",
+   "menage": null,
+   "menage_oblig": false,
+   "menage_inclus": false,
+   "caution": 300,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "Studio",
+   "etage": "Floor n° 3",
+   "parking": [
+    "Outdoor parking (limited spaces)",
+    "Paid carpark on public roads"
+   ],
+   "a_savoir": [
+    "ski-in (-50 m)"
+   ]
   },
   {
    "id": "G-5993896-5993895",
@@ -57,7 +172,37 @@
    "acces": "50 -300m to the slopes",
    "dmax": 300,
    "surface": 18.5,
-   "prix": 900.0
+   "prix": 900.0,
+   "lits": [
+    "1 pullout bed(s)",
+    "2 bunk beds"
+   ],
+   "cuisine": [
+    "Fridge",
+    "Ceramics hobs",
+    "Espresso coffee machine (caps) Senséo",
+    "Multifunction oven",
+    "Raclette set"
+   ],
+   "draps_fournis": false,
+   "draps_info": "Bed linen at your disposal Bathroom linen at your disposal",
+   "menage": null,
+   "menage_oblig": false,
+   "menage_inclus": true,
+   "caution": 400,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "Studio Studio + cabin(s)",
+   "etage": "Floor n° 8 Building with lift",
+   "parking": [
+    "Covered car park included privé"
+   ],
+   "a_savoir": [
+    "800 m from the ski school meeting",
+    "500 m from the shops",
+    "1200 m. from the kindergarten",
+    "10 m from the skibus",
+    "500 m from the bus stop coming from Grenoble"
+   ]
   }
  ]
 }
