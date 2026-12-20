@@ -154,10 +154,13 @@ def main():
             print(f"fiche illisible {x['nom']} : {e}", file=sys.stderr)
         time.sleep(1.5)
     data = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "vus": len(tous), "pages": page - 1,
-            "complet": complet, "prix_max": PRIX_MAX, "liste": garde}
+            "complet": complet, "prix_max": PRIX_MAX, "liste": garde,
+            "prix_tous": sorted(int(x["prix"]) for x in tous.values() if x["prix"]),
+            "juste_au_dessus": [{k: x[k] for k in ("nom", "url", "prix", "acces", "surface", "lat", "lon")}
+                                for x in sorted(tous.values(), key=lambda x: x["prix"] or 1e9) if x["prix"] and PRIX_MAX < x["prix"] <= 1000]}
     try:
         ancien = json.load(open(OUT, encoding="utf-8"))
-        if ancien.get("liste") == garde and ancien.get("vus") == len(tous):
+        if ancien.get("liste") == garde and ancien.get("vus") == len(tous) and "prix_tous" in ancien:
             print("Aucun changement")
             return
     except (OSError, ValueError):
