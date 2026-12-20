@@ -50,9 +50,9 @@ def lire(h):
                 pass
         t = texte(bloc)
         nom = re.search(r'<div class="nom"><div>(?:<!--.*?-->)?\s*<a [^>]*>(.*?)</a>', bloc, re.S)
-        acc = re.search(r"(?:Slopes access|Accès (?:aux )?pistes)\s*:\s*(.+?)\s+(?:Rooms|Pièces|Chambres|Total surface|Surface|From|À partir|A partir)", t)
-        sur = re.search(r"(?:Total surface \(sq\.m\)|Surface totale[^:]*|Surface[^:]*)\s*:\s*([\d.,]+)", t)
-        prix = re.search(r"From\s*€\s*([\d.,\s\u202f]+)|(?:À|A) partir de\s*([\d.,\s\u202f]+)\s*€", t)
+        acc = re.search(r"(?:Slopes access|Accès (?:aux )?pistes|Distance des pistes)\s*:\s*(.+?)\s+(?:Rooms|Nombre de pièces|Pièces|Chambres|Total surface|Superficie|Surface|From|[ÀAà] partir)", t)
+        sur = re.search(r"(?:Total surface \(sq\.m\)|Superficie|Surface totale[^:]*|Surface[^:]*)\s*:\s*([\d.,]+)", t)
+        prix = re.search(r"From\s*€\s*([\d.,\s\u202f]+)|[ÀAà] partir de\s*([\d.,\s\u202f]+)\s*€", t)
         p = nombre(next(g for g in prix.groups() if g)) if prix else None
         geo = (ld.get("location") or {}).get("geo") or {}
         url = html.unescape(ld.get("url", "")).replace("\\/", "/")
