@@ -1,52 +1,10 @@
 {
- "maj": "2026-12-20T15:39Z",
- "vus": 168,
+ "maj": "2026-12-21T13:16Z",
+ "vus": 164,
  "pages": 9,
  "complet": true,
  "prix_max": 900,
  "liste": [
-  {
-   "id": "G-5659754-5660452",
-   "nom": "LE PLUTON N°B57 Apartment 2 people",
-   "url": "https://booking.les2alpes.com/le-pluton-nb57-apartment-2-people-les-2-alpes.html",
-   "lat": 45.00736,
-   "lon": 6.12081,
-   "acces": "50 -300m to the slopes",
-   "dmax": 300,
-   "surface": 20.0,
-   "prix": 570.0,
-   "lits": [
-    "1 sofa bed(s) (140x190 cm)",
-    "2 bunk beds"
-   ],
-   "cuisine": [
-    "Fridge",
-    "Ceramics hobs",
-    "Small oven",
-    "Microwaves",
-    "Dish washer"
-   ],
-   "draps_fournis": false,
-   "draps_info": "Bed linen not provided Bed linen rental possible with the owner / contact on spot (€) : 15€/simple ; 20€/double Towels rental possible on request 7,5€/pers ; 5€/tapis de bain",
-   "menage": 60.0,
-   "menage_oblig": false,
-   "menage_inclus": false,
-   "caution": 250,
-   "village": "Les 2 Alpes 1650",
-   "pieces": "Studio Studio + cabin(s)",
-   "etage": "Floor n° 2 Building with lift",
-   "parking": [
-    "Outdoor parking (limited spaces)",
-    "Paid carpark on public roads"
-   ],
-   "a_savoir": [
-    "400 m from the ski school meeting",
-    "100 m from the shops",
-    "850 m. from the kindergarten",
-    "100 m from the skibus",
-    "150 m from the bus stop coming from Grenoble"
-   ]
-  },
   {
    "id": "G-5659794-5660500",
    "nom": "L'ARC EN CIEL N°1308 Apartment 3 people",
@@ -206,7 +164,6 @@
   }
  ],
  "prix_tous": [
-  570,
   740,
   750,
   861,
@@ -222,8 +179,6 @@
   1093,
   1093,
   1093,
-  1093,
-  1100,
   1100,
   1100,
   1120,
@@ -250,7 +205,7 @@
   1221,
   1250,
   1250,
-  1251,
+  1250,
   1300,
   1300,
   1300,
@@ -357,7 +312,6 @@
   6848,
   6894,
   7410,
-  7500,
   7600,
   7810,
   7889,
