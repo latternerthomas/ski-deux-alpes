@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T20:07Z",
+ "maj": "2026-12-28T14:35Z",
  "vus": 163,
  "pages": 9,
  "complet": true,
@@ -79,47 +79,6 @@
    ]
   },
   {
-   "id": "G-5993896-5993895",
-   "nom": "L'ALPHERATZ N°G74 Apartment 4 people",
-   "url": "https://booking.les2alpes.com/l-alpheratz-ng74-apartment-4-people-les-2-alpes.html",
-   "lat": 45.00515,
-   "lon": 6.11838,
-   "acces": "50 -300m to the slopes",
-   "dmax": 300,
-   "surface": 18.5,
-   "prix": 900.0,
-   "lits": [
-    "1 pullout bed(s)",
-    "2 bunk beds"
-   ],
-   "cuisine": [
-    "Fridge",
-    "Ceramics hobs",
-    "Espresso coffee machine (caps) Senséo",
-    "Multifunction oven",
-    "Raclette set"
-   ],
-   "draps_fournis": false,
-   "draps_info": "Bed linen at your disposal Bathroom linen at your disposal",
-   "menage": null,
-   "menage_oblig": false,
-   "menage_inclus": true,
-   "caution": 400,
-   "village": "Les 2 Alpes 1650",
-   "pieces": "Studio Studio + cabin(s)",
-   "etage": "Floor n° 8 Building with lift",
-   "parking": [
-    "Covered car park included privé"
-   ],
-   "a_savoir": [
-    "800 m from the ski school meeting",
-    "500 m from the shops",
-    "1200 m. from the kindergarten",
-    "10 m from the skibus",
-    "500 m from the bus stop coming from Grenoble"
-   ]
-  },
-  {
    "id": "G-6287144-6287143",
    "nom": "L'ALPHERATZ N°89 Apartment 4 people",
    "url": "https://booking.les2alpes.com/l-alpheratz-n89-apartment-4-people-les-2-alpes.html",
@@ -152,6 +111,47 @@
    "etage": "Floor n° 9 Building with lift",
    "parking": [
     "Covered car park included"
+   ],
+   "a_savoir": [
+    "800 m from the ski school meeting",
+    "500 m from the shops",
+    "1200 m. from the kindergarten",
+    "10 m from the skibus",
+    "500 m from the bus stop coming from Grenoble"
+   ]
+  },
+  {
+   "id": "G-5993896-5993895",
+   "nom": "L'ALPHERATZ N°G74 Apartment 4 people",
+   "url": "https://booking.les2alpes.com/l-alpheratz-ng74-apartment-4-people-les-2-alpes.html",
+   "lat": 45.00515,
+   "lon": 6.11838,
+   "acces": "50 -300m to the slopes",
+   "dmax": 300,
+   "surface": 18.5,
+   "prix": 900.0,
+   "lits": [
+    "1 pullout bed(s)",
+    "2 bunk beds"
+   ],
+   "cuisine": [
+    "Fridge",
+    "Ceramics hobs",
+    "Espresso coffee machine (caps) Senséo",
+    "Multifunction oven",
+    "Raclette set"
+   ],
+   "draps_fournis": false,
+   "draps_info": "Bed linen at your disposal Bathroom linen at your disposal",
+   "menage": null,
+   "menage_oblig": false,
+   "menage_inclus": true,
+   "caution": 400,
+   "village": "Les 2 Alpes 1650",
+   "pieces": "Studio Studio + cabin(s)",
+   "etage": "Floor n° 8 Building with lift",
+   "parking": [
+    "Covered car park included privé"
    ],
    "a_savoir": [
     "800 m from the ski school meeting",
@@ -199,7 +199,6 @@
   1243,
   1250,
   1250,
-  1250,
   1300,
   1300,
   1300,
@@ -211,7 +210,6 @@
   1300,
   1300,
   1313,
-  1328,
   1328,
   1358,
   1372,
@@ -228,6 +226,7 @@
   1529,
   1560,
   1600,
+  1669,
   1830,
   1910,
   1980,
@@ -256,6 +255,7 @@
   2500,
   2529,
   2550,
+  2629,
   2631,
   2706,
   2758,
